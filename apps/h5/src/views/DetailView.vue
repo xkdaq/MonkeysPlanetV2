@@ -359,7 +359,7 @@ onMounted(async () => {
           <template v-if="fallbackModal.code">
             已复制提取码 <strong class="text-[#2563EB] font-mono">{{ fallbackModal.code }}</strong>。
           </template>
-          微信内可能限制直接唤起网盘，点击下方复制链接后打开网盘 App 即可自动识别。
+          可先点击「直接尝试打开」；若微信限制跳转，点左侧「复制链接」后打开网盘 App 即可自动识别。
         </p>
 
         <div class="p-3 rounded-xl bg-[#F5F8FC] text-xs font-mono text-[#334155] break-all select-all">
@@ -367,21 +367,21 @@ onMounted(async () => {
         </div>
 
         <div class="flex gap-2 pt-1">
-          <a
-            :href="fallbackModal.url"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex-1 py-2.5 rounded-xl bg-[#F1F5F9] text-center text-xs font-bold text-[#334155]"
-          >
-            直接尝试打开
-          </a>
           <button
             type="button"
-            class="flex-1 py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold cursor-pointer"
+            class="flex-1 py-2.5 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-xs font-bold text-[#334155] cursor-pointer transition"
             @click="copyFullLink"
           >
             复制链接
           </button>
+          <a
+            :href="fallbackModal.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex-1 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-center text-xs font-bold text-white shadow-xs transition"
+          >
+            直接尝试打开
+          </a>
         </div>
       </div>
     </div>
