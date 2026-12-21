@@ -161,8 +161,18 @@ Page({
   noop() {},
 
   onShareAppMessage() {
+    const detail = this.data.detail
     return {
-      title: (this.data.detail && this.data.detail.title) || '猴哥星球资料'
+      title: (detail && detail.title) || '猴哥星球资料',
+      path: detail ? `/pages/detail/detail?id=${detail.id}` : '/pages/home/home'
+    }
+  },
+
+  onShareTimeline() {
+    const detail = this.data.detail
+    return {
+      title: (detail && detail.title) || '猴哥星球资料',
+      query: detail ? `id=${detail.id}` : ''
     }
   }
 })
