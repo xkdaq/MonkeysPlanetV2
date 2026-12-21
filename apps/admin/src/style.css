@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "@mp/shared/tokens.css";
+
+html,
+body,
+#app {
+  min-height: 100%;
+  margin: 0;
+  background: var(--mp-bg);
+  color: var(--mp-ink-strong);
+  font-family: var(--mp-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mp-card {
+  background: var(--mp-surface);
+  border: 1px solid var(--mp-line-subtle);
+  box-shadow: var(--mp-shadow-sm);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

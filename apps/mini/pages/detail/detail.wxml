@@ -1,0 +1,123 @@
+<view class="detail-page">
+  <view wx:if="{{loading}}" class="state-box">正在加载资料...</view>
+  <view wx:elif="{{!detail}}" class="state-box">资料不存在或已下架</view>
+
+  <block wx:else>
+    <view class="tags-row">
+      <text wx:if="{{detail.isTop === 1}}" class="tag-top">置顶精选</text>
+      <text wx:if="{{detail.subjectName}}" class="tag-sub">{{detail.subjectName}}</text>
+      <text wx:if="{{detail.categoryName}}" class="tag-cat">{{detail.categoryName}}</text>
+    </view>
+
+    <view class="title">{{detail.title}}</view>
+
+    <view wx:if="{{richHtml}}" class="content-card">
+      <view class="card-label">
+        <view class="label-bar" />
+        <text>资料介绍</text>
+      </view>
+      <rich-text class="content-text" nodes="{{richHtml}}" />
+    </view>
+
+    <view class="pan-section">
+      <view class="pan-head">
+        <text class="pan-title">获取网盘资源</text>
+        <text class="pan-sub">点击复制后打开网盘 App 自动识别</text>
+      </view>
+
+      <view wx:if="{{detail.baiduUrl}}" class="pan-card">
+        <view class="pan-icon baidu">度</view>
+        <view class="pan-info">
+          <text class="pan-name">百度网盘</text>
+          <text class="pan-code">{{detail.baiduCode ? '提取码 ' + detail.baiduCode : '无需提取码'}}</text>
+        </view>
+        <view class="pan-actions">
+          <button
+            wx:if="{{detail.baiduCode}}"
+            class="btn-code"
+            data-code="{{detail.baiduCode}}"
+            bindtap="onCopyCode"
+          >复码</button>
+          <button
+            class="btn-open baidu"
+            data-pan="baidu"
+            data-url="{{detail.baiduUrl}}"
+            data-code="{{detail.baiduCode}}"
+            bindtap="onCopyPan"
+          >复制链接</button>
+        </view>
+      </view>
+
+      <view wx:if="{{detail.quarkUrl}}" class="pan-card">
+        <view class="pan-icon quark">夸</view>
+        <view class="pan-info">
+          <text class="pan-name">夸克网盘</text>
+          <text class="pan-code">{{detail.quarkCode ? '提取码 ' + detail.quarkCode : '无需提取码'}}</text>
+        </view>
+        <view class="pan-actions">
+          <button
+            wx:if="{{detail.quarkCode}}"
+            class="btn-code"
+            data-code="{{detail.quarkCode}}"
+            bindtap="onCopyCode"
+          >复码</button>
+          <button
+            class="btn-open quark"
+            data-pan="quark"
+            data-url="{{detail.quarkUrl}}"
+            data-code="{{detail.quarkCode}}"
+            bindtap="onCopyPan"
+          >复制链接</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{detail.linkRemark}}" class="remark-box">
+      <text class="remark-strong">温馨提示：</text>
+      <text>{{detail.linkRemark}}</text>
+    </view>
+
+    <view class="detail-footer">
+      <view class="footer-btn" bindtap="onOpenFeedback">链接失效 / 求资料？点此反馈 ›</view>
+    </view>
+  </block>
+
+  <!-- 详情页反馈弹窗 -->
+  <view wx:if="{{feedbackOpen}}" class="modal-mask" bindtap="onCloseFeedback">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="modal-head">
+        <text class="modal-title">意见反馈 / 补链求资料</text>
+        <text class="modal-close" bindtap="onCloseFeedback">×</text>
+      </view>
+      <view class="fb-types">
+        <view
+          wx:for="{{feedbackTypes}}"
+          wx:key="value"
+          class="fb-type {{feedbackType === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectFeedbackType"
+        >{{item.label}}</view>
+      </view>
+      <textarea
+        class="fb-textarea"
+        value="{{feedbackContent}}"
+        maxlength="1000"
+        placeholder="请描述链接异常或想补充的资料..."
+        bindinput="onFeedbackContentInput"
+      />
+      <input
+        class="fb-input"
+        value="{{feedbackContact}}"
+        maxlength="100"
+        placeholder="联系方式：微信 / QQ / 邮箱（选填）"
+        bindinput="onFeedbackContactInput"
+      />
+      <button
+        class="fb-submit"
+        loading="{{submittingFeedback}}"
+        disabled="{{submittingFeedback}}"
+        bindtap="onSubmitFeedback"
+      >提交反馈</button>
+    </view>
+  </view>
+</view>

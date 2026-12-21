@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment & local secrets
+.env
+.env.local
+.env.*.local
+
+# Uploads (local dev)
+uploads/
+
+# Logs & OS
+*.log
+.DS_Store
+.idea/
+.vscode/

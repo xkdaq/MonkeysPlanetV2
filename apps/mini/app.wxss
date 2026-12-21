@@ -1,0 +1,24 @@
+/* 猴哥星球 V2 小程序全局设计令牌 —— 克莱因极简（Swiss Cobalt） */
+page {
+  --mp-bg: #F5F8FC;
+  --mp-bg-subtle: #EBF1FA;
+  --mp-surface: #FFFFFF;
+  --mp-ink-strong: #0B1324;
+  --mp-ink-body: #334155;
+  --mp-ink-muted: #64748B;
+  --mp-ink-subtle: #94A3B8;
+  --mp-cobalt: #2563EB;
+  --mp-cobalt-soft: #EFF6FF;
+  --mp-sky: #0EA5E9;
+  --mp-sky-soft: #E0F2FE;
+  --mp-quark: #4F46E5;
+  --mp-quark-soft: #EEF2FF;
+  --mp-line: rgba(11, 19, 36, 0.075);
+
+  background-color: var(--mp-bg);
+  color: var(--mp-ink-strong);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+  box-sizing: border-box;
+}

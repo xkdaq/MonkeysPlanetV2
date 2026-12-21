@@ -1,0 +1,16 @@
+{
+  "description": "猴哥星球 V2 轻量小程序",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "compileType": "miniprogram",
+  "appid": "wxe660d62d3d9d3a00",
+  "projectname": "MonkeysPlanetV2Mini"
+}

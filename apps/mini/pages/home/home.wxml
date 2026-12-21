@@ -1,0 +1,277 @@
+<view class="page">
+  <!-- 顶部吸顶搜索 + 客服 + 醒目科目胶囊栏（同步 Web 端最新布局 B） -->
+  <view class="sticky-header">
+    <view class="top-row">
+      <view class="search-bar">
+        <input
+          class="search-input"
+          value="{{keyword}}"
+          placeholder="搜索考研资料、名师或真题..."
+          confirm-type="search"
+          bindinput="onSearchInput"
+          bindconfirm="onSearchConfirm"
+        />
+        <text wx:if="{{keyword}}" class="search-clear" bindtap="onClearSearch">✕</text>
+        <text class="search-btn" bindtap="onSearchConfirm">搜索</text>
+      </view>
+      <view class="support-btn" bindtap="onOpenSupport">客服</view>
+    </view>
+
+    <scroll-view class="subject-pills" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view
+        class="subject-pill {{activeSubjectId === '' ? 'active' : ''}}"
+        data-id=""
+        bindtap="onSubjectTap"
+      >全部</view>
+      <view
+        wx:for="{{subjects}}"
+        wx:key="id"
+        class="subject-pill {{activeSubjectId == item.id ? 'active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onSubjectTap"
+      >{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 后台可配置多条公告垂直自动轮播 -->
+  <view wx:if="{{notices.length > 0}}" class="notice-wrap">
+    <view class="notice-bar">
+      <view class="notice-dot" />
+      <text class="notice-tag">公告</text>
+      <swiper
+        class="notice-swiper"
+        vertical
+        circular="{{notices.length > 1}}"
+        autoplay="{{notices.length > 1}}"
+        interval="3600"
+        duration="360"
+        bindchange="onNoticeChange"
+      >
+        <swiper-item wx:for="{{notices}}" wx:key="id" class="notice-item">
+          <text class="notice-text">{{item.content}}</text>
+        </swiper-item>
+      </swiper>
+      <text wx:if="{{notices.length > 1}}" class="notice-count">
+        {{activeNoticeIndex + 1}}/{{notices.length}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 二级分类胶囊 -->
+  <scroll-view wx:if="{{categories.length > 0}}" class="cat-row" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view
+      class="cat-pill {{activeCategoryId === '' ? 'active' : ''}}"
+      data-id=""
+      bindtap="onCategoryTap"
+    >全部分类</view>
+    <view
+      wx:for="{{categories}}"
+      wx:key="id"
+      class="cat-pill {{activeCategoryId == item.id ? 'active' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onCategoryTap"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 置顶精选轻磨砂卡片（2 条及以上自动轮播 + 指示点） -->
+  <view wx:if="{{!submittedKeyword && !activeCategoryId && pinnedList.length > 0}}" class="pinned-section">
+    <view class="section-head">
+      <view class="section-title-wrap">
+        <view class="section-bar" />
+        <text class="section-title">置顶精选</text>
+        <text class="section-badge">{{pinnedList.length}}</text>
+      </view>
+      <text wx:if="{{pinnedList.length > 1}}" class="section-tip">左右滑动</text>
+    </view>
+
+    <swiper
+      class="pinned-swiper"
+      circular="{{pinnedList.length > 1}}"
+      autoplay="{{pinnedList.length > 1}}"
+      interval="3600"
+      duration="380"
+      previous-margin="28rpx"
+      next-margin="{{pinnedList.length > 1 ? '160rpx' : '28rpx'}}"
+      bindchange="onPinnedChange"
+    >
+      <swiper-item wx:for="{{pinnedList}}" wx:key="id" class="pinned-slide">
+        <view class="pinned-card" data-id="{{item.id}}" bindtap="onItemTap">
+          <view class="pinned-hairline" style="background: {{item.accentBar}};" />
+          <view>
+            <view class="pinned-top">
+              <view
+                class="pinned-sub"
+                style="background: {{item.accentSoft}}; color: {{item.accentText}};"
+              >
+                置顶{{item.subjectName ? ' · ' + item.subjectName : ''}}
+              </view>
+              <view class="pan-chips">
+                <view wx:if="{{item.hasBaidu}}" class="pan-chip">
+                  <view class="pan-dot baidu" />
+                  <text>度</text>
+                </view>
+                <view wx:if="{{item.hasQuark}}" class="pan-chip">
+                  <view class="pan-dot quark" />
+                  <text>夸</text>
+                </view>
+              </view>
+            </view>
+            <text class="pinned-title">{{item.title}}</text>
+          </view>
+          <view class="pinned-foot">
+            <text class="pinned-cat">{{item.categoryName || '持续更新中'}}</text>
+            <text class="pinned-cta">领取 ›</text>
+          </view>
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view wx:if="{{pinnedList.length > 1}}" class="pinned-dots">
+      <view
+        wx:for="{{pinnedList}}"
+        wx:key="id"
+        class="pinned-dot {{activePinnedIndex === index ? 'active' : ''}}"
+      />
+    </view>
+  </view>
+
+  <!-- 下方全部资源列表 -->
+  <view class="feed-section">
+    <view class="section-head feed-head">
+      <text class="section-title">{{submittedKeyword ? '搜索结果' : '全部资源'}}</text>
+      <text class="section-tip">共 {{total}} 份</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="state-box">正在加载资料...</view>
+    <view wx:elif="{{list.length === 0 && pinnedList.length === 0}}" class="state-box">暂无相关资料</view>
+
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="material-card"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <image wx:if="{{item.coverUrl}}" class="card-cover" src="{{item.coverUrl}}" mode="aspectFill" lazy-load />
+      <view
+        wx:else
+        class="card-glyph"
+        style="background: {{item.accentSoft}}; color: {{item.accentText}};"
+      >
+        {{item.glyph}}
+      </view>
+
+      <view class="card-body">
+        <text class="card-title">{{item.title}}</text>
+        <view class="card-meta">
+          <text
+            wx:if="{{item.subjectName}}"
+            class="tag-sub"
+            style="background: {{item.accentSoft}}; color: {{item.accentText}};"
+          >{{item.subjectName}}</text>
+          <text wx:if="{{item.categoryName}}" class="tag-cat">{{item.categoryName}}</text>
+          <text wx:if="{{item.dateLabel}}" class="tag-date">{{item.dateLabel}}</text>
+        </view>
+      </view>
+
+      <view class="pan-chips card-pans">
+        <view wx:if="{{item.hasBaidu}}" class="pan-chip">
+          <view class="pan-dot baidu" />
+          <text>度</text>
+        </view>
+        <view wx:if="{{item.hasQuark}}" class="pan-chip">
+          <view class="pan-dot quark" />
+          <text>夸</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{loadingMore}}" class="state-box">正在加载更多...</view>
+    <view wx:elif="{{!hasMore && list.length > 0}}" class="state-box">— 已展示全部 {{total}} 份资料 —</view>
+  </view>
+
+  <!-- 客服底部弹窗（含直达反馈入口） -->
+  <view wx:if="{{supportOpen}}" class="modal-mask" bindtap="onCloseSupport">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="modal-head">
+        <text class="modal-title">联系客服</text>
+        <text class="modal-close" bindtap="onCloseSupport">×</text>
+      </view>
+      <text wx:if="{{support.tip}}" class="modal-tip">{{support.tip}}</text>
+
+      <view wx:if="{{support.qrcodeUrl}}" class="qr-box" bindtap="onPreviewQr">
+        <image class="qr-img" src="{{support.qrcodeUrl}}" mode="aspectFit" show-menu-by-longpress />
+        <text class="qr-hint">长按识别或点击放大客服微信二维码</text>
+      </view>
+
+      <view class="info-list">
+        <view wx:if="{{support.wechatId}}" class="info-row">
+          <view class="info-text">
+            <text class="info-label">客服微信号</text>
+            <text class="info-val">{{support.wechatId}}</text>
+          </view>
+          <view class="copy-btn primary" data-value="{{support.wechatId}}" data-label="微信号" bindtap="onCopyText">复制</view>
+        </view>
+        <view wx:if="{{support.officialAccount}}" class="info-row">
+          <view class="info-text">
+            <text class="info-label">微信公众号</text>
+            <text class="info-val">{{support.officialAccount}}</text>
+          </view>
+          <view class="copy-btn" data-value="{{support.officialAccount}}" data-label="公众号" bindtap="onCopyText">复制</view>
+        </view>
+        <view wx:if="{{support.email}}" class="info-row">
+          <view class="info-text">
+            <text class="info-label">联系邮箱</text>
+            <text class="info-val">{{support.email}}</text>
+          </view>
+          <view class="copy-btn" data-value="{{support.email}}" data-label="邮箱" bindtap="onCopyText">复制</view>
+        </view>
+      </view>
+
+      <view class="sheet-secondary-btn" bindtap="onOpenFeedback">直接提交在线反馈 ›</view>
+    </view>
+  </view>
+
+  <!-- 在线反馈弹窗 -->
+  <view wx:if="{{feedbackOpen}}" class="modal-mask" bindtap="onCloseFeedback">
+    <view class="modal-sheet" catchtap="noop">
+      <view class="modal-head">
+        <text class="modal-title">意见反馈 / 补链求资料</text>
+        <text class="modal-close" bindtap="onCloseFeedback">×</text>
+      </view>
+
+      <view class="fb-types">
+        <view
+          wx:for="{{feedbackTypes}}"
+          wx:key="value"
+          class="fb-type {{feedbackType === item.value ? 'active' : ''}}"
+          data-value="{{item.value}}"
+          bindtap="onSelectFeedbackType"
+        >{{item.label}}</view>
+      </view>
+
+      <textarea
+        class="fb-textarea"
+        value="{{feedbackContent}}"
+        maxlength="1000"
+        placeholder="请描述失效的资料名称、想求的考研资料或遇到的问题~"
+        bindinput="onFeedbackContentInput"
+      />
+
+      <input
+        class="fb-input"
+        value="{{feedbackContact}}"
+        maxlength="100"
+        placeholder="联系方式：微信 / QQ / 邮箱（选填）"
+        bindinput="onFeedbackContactInput"
+      />
+
+      <button
+        class="fb-submit"
+        loading="{{submittingFeedback}}"
+        disabled="{{submittingFeedback}}"
+        bindtap="onSubmitFeedback"
+      >提交反馈</button>
+    </view>
+  </view>
+</view>

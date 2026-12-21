@@ -1,0 +1,25 @@
+{
+  "name": "monkeys-planet-v2",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/server",
+    "apps/admin",
+    "apps/h5"
+  ],
+  "scripts": {
+    "dev:server": "npm --workspace=@mp/server run dev",
+    "dev:admin": "npm --workspace=@mp/admin run dev",
+    "dev:h5": "npm --workspace=@mp/h5 run dev",
+    "build:shared": "npm --workspace=@mp/shared run build",
+    "build:server": "npm --workspace=@mp/server run build",
+    "build:admin": "npm --workspace=@mp/admin run build",
+    "build:h5": "npm --workspace=@mp/h5 run build",
+    "build": "npm run build:shared && npm run build:server && npm run build:admin && npm run build:h5",
+    "typecheck": "npm --workspace=@mp/shared run typecheck && npm --workspace=@mp/server run typecheck && npm --workspace=@mp/admin run typecheck && npm --workspace=@mp/h5 run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
