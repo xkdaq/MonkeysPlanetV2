@@ -9,9 +9,11 @@ dist/
 .env
 .env.local
 .env.*.local
+project.private.config.json
 
-# Uploads (local dev)
+# Local scratch & uploads
 uploads/
+apps/data/
 
 # Logs & OS
 *.log
