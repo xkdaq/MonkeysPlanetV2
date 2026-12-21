@@ -757,11 +757,11 @@ onBeforeUnmount(() => {
 
         <!-- Responsive Feed: Mobile unified clean list / Desktop 2-col crisp grid -->
         <template v-else>
-          <div class="bg-white rounded-2xl border border-[#E8EEF5] divide-y divide-[#EEF2F6] md:bg-transparent md:border-0 md:rounded-none md:divide-y-0 md:grid md:grid-cols-2 md:gap-3 overflow-hidden md:overflow-visible">
+          <div class="bg-white rounded-2xl border border-[#E5ECF4] divide-y divide-[#EEF2F6] md:bg-transparent md:border-0 md:rounded-none md:divide-y-0 md:grid md:grid-cols-2 md:gap-3 overflow-hidden md:overflow-visible">
             <article
               v-for="item in list"
               :key="item.id"
-              class="px-4 py-3.5 md:mp-card md:mp-card-hover md:rounded-2xl md:p-4 cursor-pointer flex items-center gap-3 hover:bg-[#F8FAFD] md:hover:bg-white transition-colors group"
+              class="px-4 py-3.5 cursor-pointer flex items-center gap-3 hover:bg-[#F8FAFD] md:bg-white md:border md:border-[#E5ECF4] md:rounded-2xl md:p-4 md:shadow-[0_1px_4px_rgba(15,23,42,0.025)] md:hover:bg-white md:hover:border-[#2563EB]/30 md:hover:shadow-[0_8px_22px_rgba(37,99,235,0.06)] transition group"
               @click="goDetail(item.id)"
             >
               <!-- 仅真实上传封面图时显示缩略图，彻底告别千篇一律的首字大方块 -->
