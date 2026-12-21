@@ -95,7 +95,7 @@
       interval="4000"
       duration="360"
       previous-margin="32rpx"
-      next-margin="{{pinnedList.length > 1 ? '140rpx' : '32rpx'}}"
+      next-margin="{{pinnedList.length > 1 ? '180rpx' : '32rpx'}}"
       bindchange="onPinnedChange"
     >
       <swiper-item wx:for="{{pinnedList}}" wx:key="id" class="pinned-slide">
@@ -115,10 +115,9 @@
               <text wx:if="{{item.hasQuark}}" class="pan-pill quark">夸</text>
             </view>
           </view>
-          <text class="pinned-title">{{item.title}}</text>
-          <view class="pinned-bottom">
-            <text class="pinned-sub">{{item.categoryName || '持续更新'}}</text>
-            <text class="pinned-arrow">去领取 ›</text>
+          <view class="pinned-title-row">
+            <text class="pinned-title">{{item.title}}</text>
+            <text class="pinned-arrow">›</text>
           </view>
         </view>
       </swiper-item>

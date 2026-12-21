@@ -593,12 +593,12 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <!-- Top Pinned Horizontal Carousel (去蓝竖条、气泡和顶边彩线，改克制冰蓝柔光卡) -->
-      <section v-if="showPinnedCarousel" class="pt-5">
-        <div class="flex items-center justify-between mb-3">
+      <!-- Top Pinned Horizontal Carousel (紧凑双行冰蓝卡，手机首屏多露 2 条资料) -->
+      <section v-if="showPinnedCarousel" class="pt-3 sm:pt-4">
+        <div class="flex items-center justify-between mb-2">
           <div class="flex items-baseline gap-2">
-            <h2 class="text-[15px] font-bold text-[#0F172A] tracking-tight">置顶精选</h2>
-            <span v-if="pinnedList.length > 1" class="text-xs text-[#94A3B8] mp-tabular-nums">
+            <h2 class="text-[13.5px] sm:text-[15px] font-bold text-[#0F172A] tracking-tight">置顶精选</h2>
+            <span v-if="pinnedList.length > 1" class="text-[11px] text-[#94A3B8] mp-tabular-nums">
               {{ activePinnedIndex + 1 }} / {{ pinnedList.length }}
             </span>
           </div>
@@ -607,7 +607,7 @@ onBeforeUnmount(() => {
           <div v-if="pinnedList.length > 1" class="hidden sm:flex items-center gap-1.5">
             <button
               type="button"
-              class="w-7 h-7 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
+              class="w-6.5 h-6.5 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
               aria-label="向左滑动"
               @click="scrollPinned(-1)"
             >
@@ -615,7 +615,7 @@ onBeforeUnmount(() => {
             </button>
             <button
               type="button"
-              class="w-7 h-7 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
+              class="w-6.5 h-6.5 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
               aria-label="向右滑动"
               @click="scrollPinned(1)"
             >
@@ -626,7 +626,7 @@ onBeforeUnmount(() => {
 
         <div
           ref="pinnedScrollRef"
-          class="flex gap-3 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-0 -mx-4 px-4 sm:mx-0 sm:px-0"
+          class="flex gap-2.5 overflow-x-auto no-scrollbar pb-0.5 snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-0 -mx-4 px-4 sm:mx-0 sm:px-0"
           @scroll.passive="updateActivePinnedIndex"
           @mouseenter="pausePinnedAutoScroll"
           @mouseleave="pausePinnedTemporarily(1800)"
@@ -636,51 +636,45 @@ onBeforeUnmount(() => {
           <article
             v-for="item in pinnedList"
             :key="item.id"
-            class="mp-pinned-card w-[256px] sm:w-[276px] shrink-0 snap-start rounded-2xl p-4 cursor-pointer flex flex-col justify-between group"
+            class="mp-pinned-card w-[224px] sm:w-[258px] shrink-0 snap-start rounded-xl sm:rounded-2xl px-3 py-2.5 sm:px-3.5 sm:py-3 cursor-pointer flex flex-col justify-between gap-2 group"
             @click="goDetail(item.id)"
           >
-            <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="inline-flex items-center px-1.5 py-0.5 rounded-md border text-[10.5px] font-semibold leading-tight"
+                :style="{
+                  background: getSubjectAccent(item.subjectId, item.subjectName).soft,
+                  borderColor: getSubjectAccent(item.subjectId, item.subjectName).border,
+                  color: getSubjectAccent(item.subjectId, item.subjectName).text,
+                }"
+              >
+                {{ item.subjectName || '精选推荐' }}
+              </span>
+
+              <div class="flex items-center gap-1 shrink-0">
                 <span
-                  class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold"
-                  :style="{
-                    background: getSubjectAccent(item.subjectId, item.subjectName).soft,
-                    borderColor: getSubjectAccent(item.subjectId, item.subjectName).border,
-                    color: getSubjectAccent(item.subjectId, item.subjectName).text,
-                  }"
+                  v-if="item.hasBaidu"
+                  class="w-4.5 h-4.5 rounded border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[10px] font-semibold"
+                  title="支持百度网盘"
                 >
-                  {{ item.subjectName || '精选推荐' }}
+                  度
                 </span>
-
-                <div class="flex items-center gap-1 shrink-0">
-                  <span
-                    v-if="item.hasBaidu"
-                    class="w-5 h-5 rounded-md border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[11px] font-semibold"
-                    title="支持百度网盘"
-                  >
-                    度
-                  </span>
-                  <span
-                    v-if="item.hasQuark"
-                    class="w-5 h-5 rounded-md border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[11px] font-semibold"
-                    title="支持夸克网盘"
-                  >
-                    夸
-                  </span>
-                </div>
+                <span
+                  v-if="item.hasQuark"
+                  class="w-4.5 h-4.5 rounded border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[10px] font-semibold"
+                  title="支持夸克网盘"
+                >
+                  夸
+                </span>
               </div>
-
-              <h3 class="text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#2563EB] leading-snug line-clamp-2 transition-colors">
-                {{ item.title }}
-              </h3>
             </div>
 
-            <div class="flex items-center justify-between mt-3.5 text-xs">
-              <span class="text-[#64748B] truncate">
-                {{ item.categoryName || '持续更新中' }}
-              </span>
-              <span class="font-semibold text-[#2563EB] shrink-0 group-hover:translate-x-0.5 transition-transform">
-                去领取 ›
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[13px] sm:text-[13.5px] font-bold text-[#0F172A] group-hover:text-[#2563EB] leading-snug truncate transition-colors">
+                {{ item.title }}
+              </h3>
+              <span class="text-[#2563EB] text-sm font-semibold shrink-0 group-hover:translate-x-0.5 transition-transform">
+                ›
               </span>
             </div>
           </article>
@@ -689,13 +683,13 @@ onBeforeUnmount(() => {
         <!-- Pinned Pagination Indicator Dots -->
         <div
           v-if="pinnedList.length > 1"
-          class="flex items-center justify-center gap-1.5 pt-2.5"
+          class="flex items-center justify-center gap-1.5 pt-2"
         >
           <button
             v-for="(item, idx) in pinnedList"
             :key="item.id"
             type="button"
-            class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
+            class="h-1 rounded-full transition-all duration-300 cursor-pointer"
             :class="
               activePinnedIndex === idx
                 ? 'w-4 bg-[#2563EB]'
@@ -708,10 +702,10 @@ onBeforeUnmount(() => {
       </section>
 
       <!-- Main Resource Feed (手机纯白通栏细分割线 / 桌面优雅双列平面卡，去重复首字方块) -->
-      <section class="pt-6">
-        <div class="flex items-baseline justify-between mb-3">
+      <section class="pt-4 sm:pt-5">
+        <div class="flex items-baseline justify-between mb-2.5">
           <div class="flex items-baseline gap-2">
-            <h2 class="text-[15px] font-bold text-[#0F172A] tracking-tight">
+            <h2 class="text-[13.5px] sm:text-[15px] font-bold text-[#0F172A] tracking-tight">
               {{ submittedKeyword ? `“${submittedKeyword}”的搜索结果` : '全部资料' }}
             </h2>
             <span class="text-xs text-[#94A3B8] mp-tabular-nums">共 {{ total }} 份</span>
