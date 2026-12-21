@@ -51,10 +51,10 @@ function normalizeRichHtml(raw) {
       /(<img[^>]+src=["'])(\/profile\/upload\/[^"']+)(["'])/gi,
       (_m, p1, rel, p3) => `${p1}${resolveAssetUrl(rel)}${p3}`
     )
-    .replace(/<img(?![^>]*style=)/gi, '<img style="max-width:100%;height:auto;border-radius:12px;display:block;margin:8px 0;"')
+    .replace(/<img(?![^>]*style=)/gi, '<img style="max-width:100%;height:auto;border-radius:12px;display:block;margin:10px auto;"')
     .replace(
       /<img([^>]*?)style=(["'])([^"']*)\2/gi,
-      '<img$1style=$2$3;max-width:100%;height:auto;border-radius:12px;display:block;margin:8px 0;$2'
+      '<img$1style=$2display:block;border-radius:12px;margin-top:10px;margin-bottom:10px;$3;max-width:100%;height:auto;$2'
     )
 }
 
