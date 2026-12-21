@@ -21,14 +21,24 @@ interface MaterialItem {
 }
 
 const ACCENTS = [
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' },
-  { bar: '#0284C7', soft: '#E0F2FE', text: '#0369A1' },
-  { bar: '#4F46E5', soft: '#EEF2FF', text: '#4338CA' },
-  { bar: '#0D9488', soft: '#F0FDFA', text: '#0F766E' },
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' },
+  { soft: '#FAF1F3', border: '#F2DCE2', text: '#9F3A54' }, // 豆沙绯（政治）
+  { soft: '#EFF5FF', border: '#D7E6FF', text: '#1E4ED8' }, // 雾钴蓝（数学）
+  { soft: '#F3F1FC', border: '#E2DCF7', text: '#5B4B9E' }, // 雾丁香（英语）
+  { soft: '#FAF5EB', border: '#EFE3CA', text: '#8E5B24' }, // 暖杏茶（教育学）
+  { soft: '#EEF7F4', border: '#D3EBE3', text: '#236B58' }, // 鼠尾草（专业二）
+  { soft: '#EEF6FA', border: '#D4E8F2', text: '#24637D' }, // 烟岚蓝（其他考研）
+  { soft: '#F3F5F8', border: '#E3E8EF', text: '#526071' }, // 石板灰（非考研）
 ];
 
-function getAccent(seed?: number | null) {
+function getAccent(seed?: number | null, subjectName?: string | null) {
+  const s = (subjectName || '').trim();
+  if (s.includes('政治')) return ACCENTS[0]!;
+  if (s.includes('数学')) return ACCENTS[1]!;
+  if (s.includes('英语')) return ACCENTS[2]!;
+  if (s.includes('教育')) return ACCENTS[3]!;
+  if (s.includes('专业')) return ACCENTS[4]!;
+  if (s.includes('非考研')) return ACCENTS[6]!;
+  if (s.includes('其他')) return ACCENTS[5]!;
   return ACCENTS[Math.abs(Number(seed || 0)) % ACCENTS.length]!;
 }
 
@@ -161,12 +171,20 @@ async function fetchJson<T>(path: string): Promise<T | null> {
 }
 
 async function hydrateLiveData() {
-  const [subjects, pinnedRes, normalRes, support] = await Promise.all([
+  const [subjects, pinnedRes, normalRes, support, notices] = await Promise.all([
     fetchJson<SubjectItem[]>('/api/v1/subjects'),
     fetchJson<{ list: MaterialItem[]; total: number }>('/api/v1/materials?isTop=1&page=1&pageSize=2'),
     fetchJson<{ list: MaterialItem[]; total: number }>('/api/v1/materials?isTop=0&page=1&pageSize=3'),
     fetchJson<{ officialAccount?: string }>('/api/v1/support'),
+    fetchJson<Array<{ id: number; content: string }>>('/api/v1/notices'),
   ]);
+
+  if (notices && notices.length > 0) {
+    const noticeText = document.getElementById('previewNoticeText');
+    const noticeCount = document.getElementById('previewNoticeCount');
+    if (noticeText) noticeText.textContent = notices[0]!.content;
+    if (noticeCount) noticeCount.textContent = notices.length > 1 ? `1/${notices.length}` : '';
+  }
 
   if (support?.officialAccount) {
     officialAccount = support.officialAccount;
@@ -184,14 +202,14 @@ async function hydrateLiveData() {
     const statSubjects = document.getElementById('statTotalSubjects');
     if (statSubjects) statSubjects.textContent = `${subjects.length} 大类`;
 
-    // Preview subject pills
+    // Preview underline subject tabs
     const previewSubjects = document.getElementById('previewSubjects');
     if (previewSubjects) {
       previewSubjects.innerHTML = [
-        `<a href="${STUDY_URL}/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#2563EB] text-white text-[11px] font-bold shrink-0">全部</a>`,
+        `<a href="${STUDY_URL}/" target="_blank" rel="noopener noreferrer" class="relative py-2 text-[11.5px] font-bold text-[#2563EB] shrink-0"><span>全部</span><span class="absolute left-1/2 -translate-x-1/2 bottom-0 w-4 h-[2px] rounded-full bg-[#2563EB]"></span></a>`,
         ...subjects.slice(0, 5).map(
           (s) =>
-            `<a href="${STUDY_URL}/?subjectId=${s.id}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] text-[11px] font-bold shrink-0 transition">${escapeHtml(s.name)}</a>`,
+            `<a href="${STUDY_URL}/?subjectId=${s.id}" target="_blank" rel="noopener noreferrer" class="py-2 text-[11.5px] font-medium text-[#64748B] hover:text-[#0F172A] shrink-0 transition">${escapeHtml(s.name)}</a>`,
         ),
       ].join('');
     }
@@ -201,11 +219,11 @@ async function hydrateLiveData() {
     if (subjectGrid) {
       subjectGrid.innerHTML = subjects
         .map((s) => {
-          const accent = getAccent(s.id);
+          const accent = getAccent(s.id, s.name);
           const glyph = getGlyph(s.name);
           return `
             <a href="${STUDY_URL}/?subjectId=${s.id}" target="_blank" rel="noopener noreferrer" class="subject-portal-card group">
-              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background:${accent.soft};color:${accent.text};">${escapeHtml(glyph)}</span>
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center font-bold text-sm shrink-0" style="background:${accent.soft};border-color:${accent.border};color:${accent.text};">${escapeHtml(glyph)}</span>
               <div class="min-w-0 flex-1">
                 <div class="text-[13px] sm:text-sm font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">${escapeHtml(s.name)}</div>
                 <div class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 whitespace-nowrap">直达资料 ›</div>
@@ -217,25 +235,25 @@ async function hydrateLiveData() {
     }
   }
 
-  // Hydrate pinned spotlight preview
+  // Hydrate compact 2-row pinned spotlight preview
   const previewPinned = document.getElementById('previewPinned');
   if (previewPinned && pinnedRes?.list?.length) {
     previewPinned.innerHTML = pinnedRes.list
       .slice(0, 2)
       .map((item) => {
-        const accent = getAccent(item.subjectId);
-        const pans = [item.hasBaidu ? '度' : '', item.hasQuark ? '夸' : ''].filter(Boolean).join(' · ');
+        const accent = getAccent(item.subjectId, item.subjectName);
         return `
-          <a href="${STUDY_URL}/material/${item.id}" target="_blank" rel="noopener noreferrer" class="relative rounded-xl p-3 bg-gradient-to-br from-white to-[#F5F9FF] border border-[#2563EB]/20 overflow-hidden group hover:border-[#2563EB]/45 transition">
-            <span class="absolute inset-x-0 top-0 h-[2.5px]" style="background:${accent.bar};"></span>
-            <div class="flex items-center justify-between gap-1 mb-1.5">
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold truncate" style="background:${accent.soft};color:${accent.text};">置顶${item.subjectName ? ` · ${escapeHtml(item.subjectName)}` : ''}</span>
-              ${pans ? `<span class="text-[10px] font-semibold text-[#64748B] shrink-0">${pans}</span>` : ''}
+          <a href="${STUDY_URL}/material/${item.id}" target="_blank" rel="noopener noreferrer" class="rounded-xl px-3 py-2.5 bg-gradient-to-br from-[#F0F6FF] to-[#F9FBFF] border border-[#2563EB]/16 hover:border-[#2563EB]/35 transition flex flex-col gap-1.5 group">
+            <div class="flex items-center justify-between gap-1">
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold truncate" style="background:${accent.soft};border-color:${accent.border};color:${accent.text};">${escapeHtml(item.subjectName || '精选推荐')}</span>
+              <div class="flex items-center gap-1 shrink-0">
+                ${item.hasBaidu ? `<span class="w-4 h-4 rounded border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[9.5px] font-semibold">度</span>` : ''}
+                ${item.hasQuark ? `<span class="w-4 h-4 rounded border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[9.5px] font-semibold">夸</span>` : ''}
+              </div>
             </div>
-            <div class="text-xs font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">${escapeHtml(item.title)}</div>
-            <div class="flex items-center justify-between mt-2 text-[10px]">
-              <span class="text-[#64748B] truncate">${escapeHtml(item.categoryName || '持续更新中')}</span>
-              <span class="font-bold text-[#2563EB] shrink-0">领取 ›</span>
+            <div class="flex items-center justify-between gap-1">
+              <div class="text-[11.5px] font-bold text-[#0F172A] group-hover:text-[#2563EB] truncate">${escapeHtml(item.title)}</div>
+              <span class="text-[#2563EB] text-xs font-semibold shrink-0">›</span>
             </div>
           </a>
         `;
@@ -243,27 +261,26 @@ async function hydrateLiveData() {
       .join('');
   }
 
-  // Hydrate live material rows preview
+  // Hydrate live material rows preview (no monogram boxes + Morandi tags)
   const previewFeed = document.getElementById('previewFeed');
   if (previewFeed && normalRes?.list?.length) {
     previewFeed.innerHTML = normalRes.list
       .slice(0, 3)
       .map((item) => {
-        const accent = getAccent(item.subjectId);
-        const glyph = getGlyph(item.subjectName, item.title);
+        const accent = getAccent(item.subjectId, item.subjectName);
         return `
-          <a href="${STUDY_URL}/material/${item.id}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1324]/[0.07] hover:border-[#2563EB]/30 transition group">
-            <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0" style="background:${accent.soft};color:${accent.text};">${escapeHtml(glyph)}</div>
+          <a href="${STUDY_URL}/material/${item.id}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2.5 px-3 py-2.5 hover:bg-[#F8FAFD] transition group">
             <div class="flex-1 min-w-0">
-              <div class="text-xs font-bold text-[#0B1324] group-hover:text-[#2563EB] truncate">${escapeHtml(item.title)}</div>
+              <div class="text-xs font-semibold text-[#0F172A] group-hover:text-[#2563EB] truncate">${escapeHtml(item.title)}</div>
               <div class="flex items-center gap-1.5 mt-1 overflow-hidden">
-                ${item.subjectName ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0" style="background:${accent.soft};color:${accent.text};">${escapeHtml(item.subjectName)}</span>` : ''}
-                ${item.categoryName ? `<span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155] text-[10px] font-semibold truncate">${escapeHtml(item.categoryName)}</span>` : ''}
+                ${item.subjectName ? `<span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold shrink-0" style="background:${accent.soft};border-color:${accent.border};color:${accent.text};">${escapeHtml(item.subjectName)}</span>` : ''}
+                ${item.categoryName ? `<span class="px-1.5 py-0.5 rounded border border-[#E5EBF2] bg-[#F8FAFC] text-[#526071] text-[10px] font-medium truncate">${escapeHtml(item.categoryName)}</span>` : ''}
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              ${item.hasBaidu ? `<span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75"></i>度</span>` : ''}
-              ${item.hasQuark ? `<span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75"></i>夸</span>` : ''}
+              ${item.hasBaidu ? `<span class="w-4.5 h-4.5 rounded border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[10px] font-semibold">度</span>` : ''}
+              ${item.hasQuark ? `<span class="w-4.5 h-4.5 rounded border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[10px] font-semibold">夸</span>` : ''}
+              <span class="text-[#CBD5E1] text-xs ml-0.5">›</span>
             </div>
           </a>
         `;
