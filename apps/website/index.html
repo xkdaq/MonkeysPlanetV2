@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F5F8FC" />
+    <meta
+      name="description"
+      content="猴哥星球（V2）是面向考研人的免费资料库平台，按科目与名师清晰归类，支持百度网盘与夸克网盘一键领取，微信 H5 与小程序多端即开即用。"
+    />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <title>猴哥星球 · 考研免费资料库官网</title>
+  </head>
+  <body class="bg-[#F5F8FC] text-[#0B1324] antialiased selection:bg-[#2563EB]/15 selection:text-[#1D4ED8]">
+    <!-- Sticky Crisp Glass Header -->
+    <header class="site-header fixed top-0 inset-x-0 z-50 border-b border-[#0B1324]/[0.07]">
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <img src="/logo.svg" alt="猴哥星球 Logo" class="w-9 h-9 rounded-xl shadow-xs" />
+          <div>
+            <div class="text-[16px] font-extrabold tracking-tight text-[#0B1324] leading-none">猴哥星球</div>
+            <div class="text-[11px] font-medium text-[#64748B] mt-0.5 hidden sm:block">考研免费资料库</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-[13.5px] font-semibold text-[#475569]" aria-label="主导航">
+          <a href="#features" data-nav="features" class="nav-link hover:text-[#2563EB] transition">核心优势</a>
+          <a href="#subjects" data-nav="subjects" class="nav-link hover:text-[#2563EB] transition">科目直达</a>
+          <a href="#testimonials" data-nav="testimonials" class="nav-link hover:text-[#2563EB] transition">研友口碑</a>
+          <a href="/changelog.html" class="hover:text-[#2563EB] transition">更新日志</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-wechat-trigger
+            class="hidden sm:inline-flex items-center gap-1.5 h-9 px-3.5 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] hover:text-[#1D4ED8] text-xs font-bold cursor-pointer transition"
+          >
+            <span>小程序码</span>
+          </button>
+          <a
+            href="https://study.monkeysxu.top/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-[0_6px_16px_rgba(37,99,235,0.28)] transition active:scale-95"
+          >
+            <span>进入资料库</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <button
+            type="button"
+            id="menuToggle"
+            class="md:hidden w-9 h-9 rounded-xl bg-[#F1F5FA] text-[#0B1324] flex flex-col items-center justify-center gap-1.5 cursor-pointer"
+            aria-label="打开导航菜单"
+            aria-expanded="false"
+          >
+            <span class="w-4 h-0.5 bg-current rounded-full transition-transform"></span>
+            <span class="w-4 h-0.5 bg-current rounded-full transition-transform"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div
+        id="mobileNav"
+        class="hidden md:hidden bg-white border-t border-[#0B1324]/[0.07] px-4 py-3 space-y-1 shadow-lg"
+      >
+        <a href="#features" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-[#334155] hover:bg-[#F5F8FC]">核心优势</a>
+        <a href="#subjects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-[#334155] hover:bg-[#F5F8FC]">科目直达</a>
+        <a href="#testimonials" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-[#334155] hover:bg-[#F5F8FC]">研友口碑</a>
+        <a href="/changelog.html" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-bold text-[#334155] hover:bg-[#F5F8FC]">更新日志</a>
+        <button
+          type="button"
+          data-wechat-trigger
+          class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-bold text-[#2563EB] bg-[#EFF6FF]"
+        >
+          扫码打开微信小程序
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="pt-16">
+      <!-- ==================== HERO ==================== -->
+      <section class="hero-backdrop relative overflow-hidden">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6 pt-14 pb-16 sm:pt-20 sm:pb-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-6 space-y-6 reveal">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#2563EB]/20 shadow-2xs text-xs font-bold text-[#2563EB]">
+                <span class="pulse-dot"></span>
+                <span>V2.0 全新升级 · 专注考研免费资料库</span>
+              </div>
+
+              <h1 class="text-[36px] sm:text-[48px] lg:text-[52px] font-black tracking-tight text-[#0B1324] leading-[1.14]">
+                把散落的考研资料，<br />
+                <span class="text-gradient-cobalt">收进一座清晰的星球。</span>
+              </h1>
+
+              <p class="text-[15px] sm:text-base text-[#475569] leading-[1.8] max-w-[500px]">
+                告别翻聊天记录和满群求链接。按考研科目与名师体系精细归档，支持百度网盘、夸克网盘一键领取，微信内打开即用。
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="https://study.monkeysxu.top/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 h-12 px-7 rounded-2xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-extrabold shadow-[0_12px_28px_rgba(37,99,235,0.3)] transition active:scale-[0.98]"
+                >
+                  <span>立即打开资料库</span>
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
+                  </svg>
+                </a>
+
+                <button
+                  type="button"
+                  data-wechat-trigger
+                  class="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-2xl bg-white hover:bg-[#EFF6FF] border border-[#0B1324]/[0.1] hover:border-[#2563EB]/35 text-[#0B1324] hover:text-[#2563EB] text-sm font-bold shadow-2xs cursor-pointer transition active:scale-[0.98]"
+                >
+                  <svg class="w-4 h-4 text-[#2563EB]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3h-3zM20 14v.01M20 20h-3v-1M14 20h.01" />
+                  </svg>
+                  <span>微信小程序扫码</span>
+                </button>
+              </div>
+
+              <!-- Live Trust Metrics -->
+              <div class="pt-4 grid grid-cols-3 gap-4 max-w-[460px] border-t border-[#0B1324]/[0.07]">
+                <div>
+                  <div class="text-xl sm:text-2xl font-black text-[#0B1324] tabular-nums" id="statTotalMaterials">147+</div>
+                  <div class="text-xs font-medium text-[#64748B] mt-0.5">持续更新资料</div>
+                </div>
+                <div>
+                  <div class="text-xl sm:text-2xl font-black text-[#0B1324] tabular-nums" id="statTotalSubjects">7 大类</div>
+                  <div class="text-xs font-medium text-[#64748B] mt-0.5">科目精细归类</div>
+                </div>
+                <div>
+                  <div class="text-xl sm:text-2xl font-black text-[#2563EB]">双网盘</div>
+                  <div class="text-xs font-medium text-[#64748B] mt-0.5">百度 · 夸克直达</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive V2 Live Preview Mockup -->
+            <div class="lg:col-span-6 reveal">
+              <div class="relative">
+                <!-- Ambient Cobalt Aura -->
+                <div class="absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#2563EB]/14 via-[#38BDF8]/10 to-transparent blur-2xl pointer-events-none"></div>
+
+                <!-- Sleek Browser Frame -->
+                <div class="relative rounded-[28px] bg-white border border-[#0B1324]/[0.09] shadow-[0_24px_64px_rgba(11,19,36,0.1)] overflow-hidden">
+                  <!-- Browser Top Bar -->
+                  <div class="px-4 py-2.5 bg-[#F8FAFD] border-b border-[#0B1324]/[0.06] flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#E2E8F0]"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#E2E8F0]"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-[#E2E8F0]"></span>
+                    </div>
+                    <a
+                      href="https://study.monkeysxu.top/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-3 py-1 rounded-full bg-white border border-[#0B1324]/[0.07] text-[11px] font-semibold text-[#64748B] hover:text-[#2563EB] transition"
+                    >
+                      study.monkeysxu.top
+                    </a>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-[#059669]">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#10B981]"></span>
+                      <span>实时同步</span>
+                    </span>
+                  </div>
+
+                  <!-- Mini V2 App Header -->
+                  <div class="px-4 pt-3.5 pb-3 bg-white border-b border-[#0B1324]/[0.06]">
+                    <div class="flex items-center justify-between gap-2.5">
+                      <div class="flex items-center gap-2 shrink-0">
+                        <img src="/logo.svg" alt="" class="w-7 h-7 rounded-lg" />
+                        <span class="text-xs font-extrabold text-[#0B1324]">猴哥星球</span>
+                      </div>
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex-1 min-w-0 h-8 rounded-full bg-[#F1F5FA] px-2.5 sm:px-3 flex items-center gap-1.5 text-[11px] text-[#94A3B8] hover:bg-[#E8F0FB] transition"
+                      >
+                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+                        </svg>
+                        <span class="truncate">搜索考研资料、名师...</span>
+                      </a>
+                      <span class="px-2.5 h-7 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold inline-flex items-center shrink-0">
+                        客服
+                      </span>
+                    </div>
+
+                    <!-- Mini Subject Pills -->
+                    <div id="previewSubjects" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mt-2.5 pt-2.5 border-t border-[#0B1324]/[0.05]">
+                      <a href="https://study.monkeysxu.top/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#2563EB] text-white text-[11px] font-bold shrink-0">全部</a>
+                      <a href="https://study.monkeysxu.top/?subjectId=1" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] text-[11px] font-bold shrink-0 transition">考研政治</a>
+                      <a href="https://study.monkeysxu.top/?subjectId=2" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] text-[11px] font-bold shrink-0 transition">考研数学</a>
+                      <a href="https://study.monkeysxu.top/?subjectId=3" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] text-[11px] font-bold shrink-0 transition">考研英语</a>
+                      <a href="https://study.monkeysxu.top/?subjectId=4" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-[#F1F5FA] hover:bg-[#E2ECFA] text-[#334155] text-[11px] font-bold shrink-0 transition">考研教育学</a>
+                    </div>
+                  </div>
+
+                  <!-- Mini V2 App Body -->
+                  <div class="p-4 bg-[#F5F8FC] space-y-3">
+                    <!-- Pinned Spotlight Strip -->
+                    <div class="grid grid-cols-2 gap-2.5" id="previewPinned">
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="relative rounded-xl p-3 bg-gradient-to-br from-white to-[#F5F9FF] border border-[#2563EB]/20 overflow-hidden group hover:border-[#2563EB]/45 transition"
+                      >
+                        <span class="absolute inset-x-0 top-0 h-[2.5px] bg-[#2563EB]"></span>
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                          <span class="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">置顶 · 考研数学</span>
+                          <span class="text-[10px] font-semibold text-[#64748B]">度 · 夸</span>
+                        </div>
+                        <div class="text-xs font-extrabold text-[#0B1324] group-hover:text-[#2563EB] line-clamp-1">27考研数学课程（持续更新）</div>
+                        <div class="flex items-center justify-between mt-2 text-[10px]">
+                          <span class="text-[#64748B]">持续更新中</span>
+                          <span class="font-bold text-[#2563EB]">领取 ›</span>
+                        </div>
+                      </a>
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="relative rounded-xl p-3 bg-gradient-to-br from-white to-[#F5F9FF] border border-[#2563EB]/20 overflow-hidden group hover:border-[#2563EB]/45 transition"
+                      >
+                        <span class="absolute inset-x-0 top-0 h-[2.5px] bg-[#4F46E5]"></span>
+                        <div class="flex items-center justify-between gap-1 mb-1.5">
+                          <span class="px-1.5 py-0.5 rounded bg-[#EEF2FF] text-[#4338CA] text-[10px] font-bold">置顶 · 考研英语</span>
+                          <span class="text-[10px] font-semibold text-[#64748B]">度 · 夸</span>
+                        </div>
+                        <div class="text-xs font-extrabold text-[#0B1324] group-hover:text-[#2563EB] line-clamp-1">27考研英语课程（持续更新）</div>
+                        <div class="flex items-center justify-between mt-2 text-[10px]">
+                          <span class="text-[#64748B]">持续更新中</span>
+                          <span class="font-bold text-[#2563EB]">领取 ›</span>
+                        </div>
+                      </a>
+                    </div>
+
+                    <!-- Mini Resource Feed -->
+                    <div class="space-y-2" id="previewFeed">
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1324]/[0.07] hover:border-[#2563EB]/30 transition group"
+                      >
+                        <div class="w-9 h-9 rounded-lg bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center text-xs font-extrabold shrink-0">政</div>
+                        <div class="flex-1 min-w-0">
+                          <div class="text-xs font-bold text-[#0B1324] group-hover:text-[#2563EB] truncate">27肖秀荣《4套卷》+背诵版</div>
+                          <div class="flex items-center gap-1.5 mt-1">
+                            <span class="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] text-[10px] font-bold">考研政治</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155] text-[10px] font-semibold">肖秀荣</span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75"></i>度</span>
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75"></i>夸</span>
+                        </div>
+                      </a>
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1324]/[0.07] hover:border-[#2563EB]/30 transition group"
+                      >
+                        <div class="w-9 h-9 rounded-lg bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center text-xs font-extrabold shrink-0">英</div>
+                        <div class="flex-1 min-w-0">
+                          <div class="text-xs font-bold text-[#0B1324] group-hover:text-[#2563EB] truncate">27猴哥英语作文背诵稿（英一二）</div>
+                          <div class="flex items-center gap-1.5 mt-1">
+                            <span class="px-1.5 py-0.5 rounded bg-[#E0F2FE] text-[#0369A1] text-[10px] font-bold">考研英语</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155] text-[10px] font-semibold">作文冲刺</span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75"></i>度</span>
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75"></i>夸</span>
+                        </div>
+                      </a>
+                      <a
+                        href="https://study.monkeysxu.top/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-[#0B1324]/[0.07] hover:border-[#2563EB]/30 transition group"
+                      >
+                        <div class="w-9 h-9 rounded-lg bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center text-xs font-extrabold shrink-0">教</div>
+                        <div class="flex-1 min-w-0">
+                          <div class="text-xs font-bold text-[#0B1324] group-hover:text-[#2563EB] truncate">27猴哥333《押题预测》</div>
+                          <div class="flex items-center gap-1.5 mt-1">
+                            <span class="px-1.5 py-0.5 rounded bg-[#F0FDFA] text-[#0F766E] text-[10px] font-bold">考研教育学</span>
+                            <span class="px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155] text-[10px] font-semibold">333资料</span>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75"></i>度</span>
+                          <span class="px-1.5 h-5 rounded border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] inline-flex items-center gap-1 text-[10px] font-semibold"><i class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75"></i>夸</span>
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CORE FEATURES BENTO ==================== -->
+      <section id="features" class="py-16 sm:py-24">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+          <div class="max-w-[580px] mb-10 sm:mb-12 reveal">
+            <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#2563EB] mb-3">
+              <span class="w-6 h-0.5 bg-[#2563EB] rounded-full"></span>
+              <span>核心优势</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#0B1324] leading-tight">
+              砍掉一切繁杂冗余，<br />只把「找资料」这件事做到极致。
+            </h2>
+            <p class="text-sm sm:text-[15px] text-[#64748B] mt-3 leading-relaxed">
+              V2 版本围绕考研同学最真实的日常场景重构：不弹窗广告、不强制登录注册、不绕弯路，打开就能拿到有效链接。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Card 01 (Wide) -->
+            <article class="lg:col-span-7 mp-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 reveal">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#2563EB] text-xs font-extrabold tabular-nums">01</span>
+                  <span class="text-xs font-semibold text-[#94A3B8]">二级精准检索</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-[#0B1324] tracking-tight">按科目与名师体系清晰归档</h3>
+                <p class="text-sm text-[#64748B] mt-2 leading-relaxed">
+                  从考研政治、数学、英语到教育学 333 与专业课，每个科目下细分名师与阶段标签，配合全局关键词搜索，3 秒精准定位所需资料。
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#F5F8FC] border border-[#0B1324]/[0.06] p-4 space-y-2.5">
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white text-xs font-bold">考研政治</span>
+                  <span class="px-3 py-1 rounded-full bg-white border border-[#0B1324]/[0.08] text-[#334155] text-xs font-bold">考研数学</span>
+                  <span class="px-3 py-1 rounded-full bg-white border border-[#0B1324]/[0.08] text-[#334155] text-xs font-bold">考研英语</span>
+                  <span class="px-3 py-1 rounded-full bg-white border border-[#0B1324]/[0.08] text-[#334155] text-xs font-bold">考研教育学</span>
+                  <span class="px-3 py-1 rounded-full bg-white border border-[#0B1324]/[0.08] text-[#334155] text-xs font-bold">考研专业二</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#2563EB] text-[11px] font-bold">肖秀荣</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-[#64748B] text-[11px] font-semibold">腿姐</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-[#64748B] text-[11px] font-semibold">徐涛</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-[#64748B] text-[11px] font-semibold">米鹏</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-[#64748B] text-[11px] font-semibold">时政汇总</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-white text-[#64748B] text-[11px] font-semibold">冲刺背诵</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 02 -->
+            <article class="lg:col-span-5 mp-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between gap-6 reveal">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-1 rounded-lg bg-[#E0F2FE] text-[#0369A1] text-xs font-extrabold tabular-nums">02</span>
+                  <span class="text-xs font-semibold text-[#94A3B8]">微信友好防拦截</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-[#0B1324] tracking-tight">百度 · 夸克双网盘一步直达</h3>
+                <p class="text-sm text-[#64748B] mt-2 leading-relaxed">
+                  同时配备百度网盘与夸克网盘渠道，点击即自动复制提取码；微信内打开自动提供防拦截一键复制弹窗，拿了就能存。
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="rounded-2xl p-3 bg-[#F8FAFD] border border-[#0B1324]/[0.07] flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#3B82F6] text-white font-extrabold text-sm flex items-center justify-center">度</span>
+                    <div>
+                      <div class="text-xs font-extrabold text-[#0B1324]">百度网盘</div>
+                      <div class="text-[11px] text-[#64748B]">提取码自动复制</div>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-[#2563EB] text-white text-xs font-bold">打开 ›</span>
+                </div>
+                <div class="rounded-2xl p-3 bg-[#F8FAFD] border border-[#0B1324]/[0.07] flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#6366F1] text-white font-extrabold text-sm flex items-center justify-center">夸</span>
+                    <div>
+                      <div class="text-xs font-extrabold text-[#0B1324]">夸克网盘</div>
+                      <div class="text-[11px] text-[#64748B]">极速转存免限速</div>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1.5 rounded-xl bg-[#4F46E5] text-white text-xs font-bold">打开 ›</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 03 (Midnight Star Accent) -->
+            <article class="lg:col-span-12 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#0F172A] via-[#152445] to-[#1D356A] text-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] grid grid-cols-1 md:grid-cols-12 gap-6 items-center reveal">
+              <div class="md:col-span-7 space-y-3">
+                <div class="inline-flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-white/10 text-[#38BDF8] text-xs font-extrabold tabular-nums">03</span>
+                  <span class="text-xs font-semibold text-white/60">实时运营维护</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">置顶精选持续追更，链接失效随时反馈</h3>
+                <p class="text-sm text-white/75 leading-relaxed max-w-[540px]">
+                  全程课程、押题冲刺包自动置顶展示；首页滚动公告实时通知更新动态。如果遇到网盘链接失效或想求新资料，点开站内客服或在线反馈，我们会第一时间补链上架。
+                </p>
+              </div>
+              <div class="md:col-span-5 grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-2xl p-4 bg-white/[0.07] border border-white/10">
+                  <div class="text-[#38BDF8] font-extrabold text-lg">0 门槛</div>
+                  <div class="font-bold text-white mt-1">免登录即用</div>
+                  <div class="text-white/60 mt-1 leading-relaxed">微信点开链接直接查阅领取</div>
+                </div>
+                <div class="rounded-2xl p-4 bg-white/[0.07] border border-white/10">
+                  <div class="text-[#38BDF8] font-extrabold text-lg">速响应</div>
+                  <div class="font-bold text-white mt-1">客服与反馈直连</div>
+                  <div class="text-white/60 mt-1 leading-relaxed">失效补链与求资料一键提交</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SUBJECT EXPLORER ==================== -->
+      <section id="subjects" class="py-14 sm:py-20 bg-white border-y border-[#0B1324]/[0.06]">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-9 reveal">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#2563EB] mb-2.5">
+                <span class="w-6 h-0.5 bg-[#2563EB] rounded-full"></span>
+                <span>科目直达</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-[#0B1324]">选择你的备考科目，直接进入资料库</h2>
+            </div>
+            <a
+              href="https://study.monkeysxu.top/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs sm:text-sm font-bold text-[#2563EB] hover:underline"
+            >
+              查看全部科目资料 →
+            </a>
+          </div>
+
+          <div id="subjectGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 reveal">
+            <!-- Hydrated live from /api/v1/subjects with clean static fallback -->
+            <a href="https://study.monkeysxu.top/?subjectId=1" target="_blank" rel="noopener noreferrer" class="subject-portal-card group">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EFF6FF] text-[#1D4ED8] flex items-center justify-center font-extrabold text-sm shrink-0">政</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[13px] sm:text-sm font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">考研政治</div>
+                <div class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 whitespace-nowrap">直达资料 ›</div>
+              </div>
+            </a>
+            <a href="https://study.monkeysxu.top/?subjectId=2" target="_blank" rel="noopener noreferrer" class="subject-portal-card group">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#E0F2FE] text-[#0369A1] flex items-center justify-center font-extrabold text-sm shrink-0">数</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[13px] sm:text-sm font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">考研数学</div>
+                <div class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 whitespace-nowrap">直达资料 ›</div>
+              </div>
+            </a>
+            <a href="https://study.monkeysxu.top/?subjectId=3" target="_blank" rel="noopener noreferrer" class="subject-portal-card group">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EEF2FF] text-[#4338CA] flex items-center justify-center font-extrabold text-sm shrink-0">英</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[13px] sm:text-sm font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">考研英语</div>
+                <div class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 whitespace-nowrap">直达资料 ›</div>
+              </div>
+            </a>
+            <a href="https://study.monkeysxu.top/?subjectId=4" target="_blank" rel="noopener noreferrer" class="subject-portal-card group">
+              <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#F0FDFA] text-[#0F766E] flex items-center justify-center font-extrabold text-sm shrink-0">教</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-[13px] sm:text-sm font-extrabold text-[#0B1324] group-hover:text-[#2563EB] truncate">考研教育学</div>
+                <div class="text-[11px] sm:text-xs text-[#64748B] mt-0.5 whitespace-nowrap">直达资料 ›</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TESTIMONIALS ==================== -->
+      <section id="testimonials" class="py-16 sm:py-24 overflow-hidden">
+        <div class="max-w-[1140px] mx-auto px-4 sm:px-6 mb-10 reveal">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#2563EB] mb-2.5">
+                <span class="w-6 h-0.5 bg-[#2563EB] rounded-full"></span>
+                <span>研友口碑</span>
+              </div>
+              <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-[#0B1324]">
+                好不好用，上岸路上的人最清楚。
+              </h2>
+            </div>
+            <p class="text-sm text-[#64748B] max-w-[380px] leading-relaxed">
+              省去到处找资源、辨别失效链接的时间，把精力真正留给复习本身。
+            </p>
+          </div>
+        </div>
+
+        <div class="marquee-shell reveal">
+          <div class="marquee-track">
+            <article class="review-card">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#EFF6FF] text-[#2563EB] font-extrabold text-xs flex items-center justify-center">林</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">林同学</div>
+                  <div class="text-[11px] text-[#94A3B8]">27考研 · 微信 H5 端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「肖四肖八、腿姐背诵笔记全按老师分好了，不用再翻几百条群消息，点开直接一键存到夸克网盘，太省心了。」
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#E0F2FE] text-[#0369A1] font-extrabold text-xs flex items-center justify-center">陈</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">陈小满</div>
+                  <div class="text-[11px] text-[#94A3B8]">教育学 333 · 小程序端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「333 押题预测和背诵资料更新特别快，顶部置顶轮播一眼就能看到最新的全程课，界面也比以前清爽太多。」
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF2FF] text-[#4338CA] font-extrabold text-xs flex items-center justify-center">周</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">周予安</div>
+                  <div class="text-[11px] text-[#94A3B8]">在职考研 · 电脑浏览器</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「不需要注册登录，没有烦人的弹窗和套路，电脑和手机都能随时找真题和作文模板，已经收藏在微信浮窗里了。」
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#F0FDFA] text-[#0F766E] font-extrabold text-xs flex items-center justify-center">宋</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">宋知夏</div>
+                  <div class="text-[11px] text-[#94A3B8]">二战上岸 · 微信 H5 端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「上次遇到一个百度盘链接失效，在详情页顺手点了一下反馈，没多久就看到补好新链了，体验非常靠谱。」
+              </p>
+            </article>
+
+            <!-- Duplicated for seamless marquee -->
+            <article class="review-card" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#EFF6FF] text-[#2563EB] font-extrabold text-xs flex items-center justify-center">林</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">林同学</div>
+                  <div class="text-[11px] text-[#94A3B8]">27考研 · 微信 H5 端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「肖四肖八、腿姐背诵笔记全按老师分好了，不用再翻几百条群消息，点开直接一键存到夸克网盘，太省心了。」
+              </p>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#E0F2FE] text-[#0369A1] font-extrabold text-xs flex items-center justify-center">陈</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">陈小满</div>
+                  <div class="text-[11px] text-[#94A3B8]">教育学 333 · 小程序端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「333 押题预测和背诵资料更新特别快，顶部置顶轮播一眼就能看到最新的全程课，界面也比以前清爽太多。」
+              </p>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#EEF2FF] text-[#4338CA] font-extrabold text-xs flex items-center justify-center">周</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">周予安</div>
+                  <div class="text-[11px] text-[#94A3B8]">在职考研 · 电脑浏览器</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「不需要注册登录，没有烦人的弹窗和套路，电脑和手机都能随时找真题和作文模板，已经收藏在微信浮窗里了。」
+              </p>
+            </article>
+
+            <article class="review-card" aria-hidden="true">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-9 h-9 rounded-full bg-[#F0FDFA] text-[#0F766E] font-extrabold text-xs flex items-center justify-center">宋</span>
+                <div>
+                  <div class="text-xs font-extrabold text-[#0B1324]">宋知夏</div>
+                  <div class="text-[11px] text-[#94A3B8]">二战上岸 · 微信 H5 端</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-[13px] text-[#334155] leading-relaxed">
+                「上次遇到一个百度盘链接失效，在详情页顺手点了一下反馈，没多久就看到补好新链了，体验非常靠谱。」
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FINAL CTA ==================== -->
+      <section id="start" class="pb-16 sm:pb-24 px-4 sm:px-6">
+        <div class="max-w-[1140px] mx-auto rounded-[32px] bg-gradient-to-br from-[#0B1324] via-[#132245] to-[#1D4ED8] text-white p-8 sm:p-14 text-center relative overflow-hidden shadow-[0_24px_70px_rgba(11,19,36,0.22)] reveal">
+          <div class="cta-orbit-ring"></div>
+          <div class="relative z-10 max-w-[640px] mx-auto space-y-5">
+            <img src="/logo.svg" alt="猴哥星球" class="w-14 h-14 rounded-2xl mx-auto shadow-lg border border-white/15" />
+            <h2 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+              让好资料，围绕你的备考运转。
+            </h2>
+            <p class="text-sm sm:text-[15px] text-white/75 leading-relaxed">
+              无论是在微信里随手查一份押题，还是在电脑前整理整套网盘资源，打开猴哥星球，马上开始高效备考。
+            </p>
+
+            <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="https://study.monkeysxu.top/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 h-12 px-7 rounded-2xl bg-white hover:bg-[#EFF6FF] text-[#0B1324] text-sm font-extrabold shadow-lg transition active:scale-95"
+              >
+                <span>打开 Web / H5 资料库</span>
+                <span>→</span>
+              </a>
+              <button
+                type="button"
+                data-wechat-trigger
+                class="inline-flex items-center gap-2 h-12 px-6 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/20 text-white text-sm font-bold cursor-pointer transition active:scale-95"
+              >
+                <span>微信小程序扫码</span>
+              </button>
+              <button
+                type="button"
+                id="copyOfficialBtn"
+                class="inline-flex items-center gap-2 h-12 px-5 rounded-2xl bg-white/8 hover:bg-white/15 border border-white/15 text-white/90 text-sm font-bold cursor-pointer transition active:scale-95"
+              >
+                <span>公众号「<span id="officialNameText">猴子考研</span>」防走丢</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-[#0B1324]/[0.07]">
+      <div class="max-w-[1140px] mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <a href="#top" class="flex items-center gap-2.5">
+            <img src="/logo.svg" alt="" class="w-8 h-8 rounded-xl" />
+            <div>
+              <div class="text-sm font-extrabold text-[#0B1324]">猴哥星球</div>
+              <div class="text-[11px] text-[#94A3B8]">让每一次备考都有方向</div>
+            </div>
+          </a>
+
+          <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold text-[#475569]">
+            <a href="https://study.monkeysxu.top/" target="_blank" rel="noopener noreferrer" class="hover:text-[#2563EB] transition">在线资料库</a>
+            <a href="#features" class="hover:text-[#2563EB] transition">核心优势</a>
+            <a href="/changelog.html" class="hover:text-[#2563EB] transition">更新日志</a>
+            <a href="/agreement.html" class="hover:text-[#2563EB] transition">用户协议</a>
+            <a href="/privacy.html" class="hover:text-[#2563EB] transition">隐私政策</a>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-[#0B1324]/[0.06] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#94A3B8]">
+          <span>© <span id="year">2026</span> 猴哥星球. All rights reserved.</span>
+          <a
+            href="https://beian.miit.gov.cn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-[#2563EB] transition"
+          >
+            鄂ICP备2024066684号-4
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ==================== WECHAT MINI PROGRAM MODAL ==================== -->
+    <dialog id="wechatDialog" class="wechat-dialog rounded-[28px] p-0 border border-[#0B1324]/[0.08] shadow-2xl max-w-[360px] w-[calc(100%-32px)] overflow-visible bg-white">
+      <div class="p-6 text-center relative">
+        <button
+          type="button"
+          id="dialogClose"
+          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#64748B] font-bold flex items-center justify-center cursor-pointer transition"
+          aria-label="关闭弹窗"
+        >
+          ×
+        </button>
+
+        <span class="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-extrabold">
+          微信小程序
+        </span>
+        <h3 class="text-lg font-extrabold text-[#0B1324] mt-2.5">扫码进入猴哥星球</h3>
+        <p class="text-xs text-[#64748B] mt-1">打开微信扫一扫，随时随地查考研资料</p>
+
+        <div class="mt-5 mb-4 p-3 rounded-2xl bg-[#F8FAFD] border border-[#0B1324]/[0.07] inline-block">
+          <img
+            src="/assets/qr_code.jpg"
+            alt="猴哥星球微信小程序二维码"
+            class="w-48 h-48 rounded-xl object-contain"
+          />
+        </div>
+
+        <div class="text-xs text-[#64748B]">
+          也可在微信内直接搜索 <strong class="text-[#0B1324]">「猴哥星球」</strong>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      role="status"
+      aria-live="polite"
+      class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl bg-[#0B1324]/92 text-white text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"
+    ></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
