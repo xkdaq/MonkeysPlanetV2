@@ -9,12 +9,15 @@ const {
   resolveAssetUrl
 } = require('../../utils/api.js')
 
+// 低饱和莫兰迪高级色板（统一明度与墨韵，与克莱因蓝主题色自然融合）
 const SUBJECT_ACCENTS = [
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' },
-  { bar: '#0284C7', soft: '#E0F2FE', text: '#0369A1' },
-  { bar: '#4F46E5', soft: '#EEF2FF', text: '#4338CA' },
-  { bar: '#0D9488', soft: '#F0FDFA', text: '#0F766E' },
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' }
+  { bar: '#9F3A54', soft: '#FAF1F3', border: '#F2DCE2', text: '#9F3A54' }, // 豆沙绯（考研政治）
+  { bar: '#1E4ED8', soft: '#EFF5FF', border: '#D7E6FF', text: '#1E4ED8' }, // 雾钴蓝（考研数学）
+  { bar: '#5B4B9E', soft: '#F3F1FC', border: '#E2DCF7', text: '#5B4B9E' }, // 雾丁香（考研英语）
+  { bar: '#8E5B24', soft: '#FAF5EB', border: '#EFE3CA', text: '#8E5B24' }, // 暖杏茶（考研教育学）
+  { bar: '#236B58', soft: '#EEF7F4', border: '#D3EBE3', text: '#236B58' }, // 鼠尾草（考研专业二）
+  { bar: '#24637D', soft: '#EEF6FA', border: '#D4E8F2', text: '#24637D' }, // 烟岚蓝（其他考研）
+  { bar: '#526071', soft: '#F3F5F8', border: '#E3E8EF', text: '#526071' }  // 石板灰（非考研）
 ]
 
 const FEEDBACK_TYPES = [
@@ -25,7 +28,15 @@ const FEEDBACK_TYPES = [
   { label: '其他问题', value: 4 }
 ]
 
-function getAccent(seed) {
+function getAccent(seed, subjectName) {
+  const s = String(subjectName || '')
+  if (s.includes('政治')) return SUBJECT_ACCENTS[0]
+  if (s.includes('数学')) return SUBJECT_ACCENTS[1]
+  if (s.includes('英语')) return SUBJECT_ACCENTS[2]
+  if (s.includes('教育')) return SUBJECT_ACCENTS[3]
+  if (s.includes('专业')) return SUBJECT_ACCENTS[4]
+  if (s.includes('非考研')) return SUBJECT_ACCENTS[6]
+  if (s.includes('其他')) return SUBJECT_ACCENTS[5]
   const idx = Math.abs(Number(seed || 0)) % SUBJECT_ACCENTS.length
   return SUBJECT_ACCENTS[idx]
 }
@@ -119,11 +130,12 @@ Page({
         pageSize: 10
       })
       const pinnedList = (res.list || []).map((item) => {
-        const accent = getAccent(item.subjectId)
+        const accent = getAccent(item.subjectId, item.subjectName)
         return {
           ...item,
           accentBar: accent.bar,
           accentSoft: accent.soft,
+          accentBorder: accent.border,
           accentText: accent.text
         }
       })
@@ -157,12 +169,13 @@ Page({
       if (seq !== this._seq) return
 
       const formatted = (res.list || []).map((item) => {
-        const accent = getAccent(item.subjectId)
+        const accent = getAccent(item.subjectId, item.subjectName)
         return {
           ...item,
           coverUrl: resolveAssetUrl(item.coverImage),
           glyph: getSubjectGlyph(item.subjectName, item.title),
           accentSoft: accent.soft,
+          accentBorder: accent.border,
           accentText: accent.text,
           dateLabel: formatDate(item.createTime)
         }

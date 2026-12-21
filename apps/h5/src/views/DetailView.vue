@@ -6,6 +6,7 @@ import { fetchMaterialDetail, reportVisit, resolveAssetUrl } from '../api';
 import SupportFeedbackModals from '../components/SupportFeedbackModals.vue';
 import { showToast } from '../composables/useToast';
 import { copyText, pushHistory } from '../utils/storage';
+import { getSubjectAccent } from '../utils/subjectAccent';
 
 const route = useRoute();
 const router = useRouter();
@@ -167,125 +168,132 @@ onMounted(async () => {
 
     <!-- Detail Content -->
     <main v-else class="p-4 space-y-4">
-      <div>
+      <div class="mp-card rounded-2xl p-4 sm:p-5">
         <div class="flex flex-wrap items-center gap-1.5 mb-2.5">
-          <span v-if="detail.isTop === 1" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#EFF6FF] text-[#2563EB]">
-            置顶精选
+          <span v-if="detail.isTop === 1" class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[#2563EB] text-white">
+            置顶
           </span>
-          <span v-if="detail.subjectName" class="px-2 py-0.5 rounded-md text-xs font-bold bg-[#E0F2FE] text-[#0369A1]">
+          <span
+            v-if="detail.subjectName"
+            class="px-2 py-0.5 rounded-md border text-xs font-semibold"
+            :style="{
+              background: getSubjectAccent(detail.subjectId, detail.subjectName).soft,
+              borderColor: getSubjectAccent(detail.subjectId, detail.subjectName).border,
+              color: getSubjectAccent(detail.subjectId, detail.subjectName).text,
+            }"
+          >
             {{ detail.subjectName }}
           </span>
           <span
             v-for="tag in detail.tags"
             :key="tag"
-            class="px-2 py-0.5 rounded-md text-xs font-medium bg-white border border-[#0B1324]/[0.08] text-[#475569]"
+            class="px-2 py-0.5 rounded-md text-xs font-medium bg-[#F8FAFC] border border-[#E5EBF2] text-[#526071]"
           >
             {{ tag }}
           </span>
         </div>
-        <h1 class="text-xl font-extrabold text-[#0B1324] leading-snug tracking-tight">
+        <h1 class="text-lg sm:text-xl font-bold text-[#0F172A] leading-snug tracking-tight">
           {{ detail.title }}
         </h1>
       </div>
 
       <!-- Content Card -->
       <section v-if="detail.content" class="mp-card rounded-2xl p-4 sm:p-5 space-y-2.5">
-        <div class="text-xs font-extrabold text-[#0B1324] flex items-center gap-1.5">
-          <span class="w-1 h-3.5 rounded-full bg-[#2563EB]" />
-          <span>资料介绍</span>
-        </div>
+        <div class="text-xs font-bold text-[#0F172A]">资料介绍</div>
         <div v-if="isHtmlContent" class="mp-prose" v-html="safeHtmlContent" />
         <p v-else class="mp-prose whitespace-pre-line">{{ detail.content }}</p>
       </section>
 
-      <!-- Tactile One-Tap Pan Cards -->
-      <section class="space-y-2.5">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-extrabold text-[#0B1324]">获取网盘资源</span>
-          <span class="text-[#64748B]">点击自动复制提取码</span>
+      <!-- Clean Pan Section -->
+      <section class="mp-card rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center justify-between text-xs pb-3 border-b border-[#EEF2F6]">
+          <span class="font-bold text-[#0F172A]">网盘链接</span>
+          <span class="text-[#94A3B8]">点击自动复制提取码</span>
         </div>
 
-        <div
-          v-if="detail.baiduUrl"
-          class="mp-card mp-press rounded-2xl p-3.5 flex items-center gap-3"
-        >
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#3B82F6] text-white flex items-center justify-center text-base font-extrabold shrink-0 shadow-xs">
-            度
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-[13px] font-extrabold text-[#0B1324]">百度网盘</div>
-            <div class="flex items-center gap-1.5 mt-1 text-xs">
-              <span class="text-[#64748B]">{{ detail.baiduCode ? '提取码' : '无需提取码' }}</span>
-              <span
+        <div class="divide-y divide-[#EEF2F6]">
+          <div
+            v-if="detail.baiduUrl"
+            class="py-3.5 first:pt-3.5 last:pb-0 flex items-center gap-3"
+          >
+            <div class="w-10 h-10 rounded-xl border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] flex items-center justify-center text-sm font-bold shrink-0">
+              度
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[13.5px] font-bold text-[#0F172A]">百度网盘</div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-xs">
+                <span class="text-[#64748B]">{{ detail.baiduCode ? '提取码' : '无需提取码' }}</span>
+                <span
+                  v-if="detail.baiduCode"
+                  class="px-1.5 py-0.5 rounded bg-[#EFF5FF] text-[#2563EB] font-mono font-bold"
+                >
+                  {{ detail.baiduCode }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
                 v-if="detail.baiduCode"
-                class="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono font-extrabold"
+                type="button"
+                class="h-9 px-3 rounded-xl bg-[#F3F6FA] hover:bg-[#E6ECF5] text-[#334155] text-xs font-semibold cursor-pointer active:scale-95 transition"
+                @click="copyCodeOnly(detail.baiduCode)"
               >
-                {{ detail.baiduCode }}
-              </span>
+                复码
+              </button>
+              <button
+                type="button"
+                class="h-9 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer active:scale-95 transition"
+                @click="openPan('baidu', detail.baiduUrl, detail.baiduCode)"
+              >
+                打开 ›
+              </button>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              v-if="detail.baiduCode"
-              type="button"
-              class="h-9 px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#334155] text-xs font-bold cursor-pointer active:scale-95 transition"
-              @click="copyCodeOnly(detail.baiduCode)"
-            >
-              复码
-            </button>
-            <button
-              type="button"
-              class="h-9 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition"
-              @click="openPan('baidu', detail.baiduUrl, detail.baiduCode)"
-            >
-              打开 ›
-            </button>
-          </div>
-        </div>
 
-        <div
-          v-if="detail.quarkUrl"
-          class="mp-card mp-press rounded-2xl p-3.5 flex items-center gap-3"
-        >
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#4F46E5] to-[#6366F1] text-white flex items-center justify-center text-base font-extrabold shrink-0 shadow-xs">
-            夸
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="text-[13px] font-extrabold text-[#0B1324]">夸克网盘</div>
-            <div class="flex items-center gap-1.5 mt-1 text-xs">
-              <span class="text-[#64748B]">{{ detail.quarkCode ? '提取码' : '无需提取码' }}</span>
-              <span
+          <div
+            v-if="detail.quarkUrl"
+            class="py-3.5 first:pt-3.5 last:pb-0 flex items-center gap-3"
+          >
+            <div class="w-10 h-10 rounded-xl border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] flex items-center justify-center text-sm font-bold shrink-0">
+              夸
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-[13.5px] font-bold text-[#0F172A]">夸克网盘</div>
+              <div class="flex items-center gap-1.5 mt-0.5 text-xs">
+                <span class="text-[#64748B]">{{ detail.quarkCode ? '提取码' : '无需提取码' }}</span>
+                <span
+                  v-if="detail.quarkCode"
+                  class="px-1.5 py-0.5 rounded bg-[#F3F1FC] text-[#5B4B9E] font-mono font-bold"
+                >
+                  {{ detail.quarkCode }}
+                </span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
                 v-if="detail.quarkCode"
-                class="px-1.5 py-0.5 rounded bg-[#EEF2FF] text-[#4F46E5] font-mono font-extrabold"
+                type="button"
+                class="h-9 px-3 rounded-xl bg-[#F3F6FA] hover:bg-[#E6ECF5] text-[#334155] text-xs font-semibold cursor-pointer active:scale-95 transition"
+                @click="copyCodeOnly(detail.quarkCode)"
               >
-                {{ detail.quarkCode }}
-              </span>
+                复码
+              </button>
+              <button
+                type="button"
+                class="h-9 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold cursor-pointer active:scale-95 transition"
+                @click="openPan('quark', detail.quarkUrl, detail.quarkCode)"
+              >
+                打开 ›
+              </button>
             </div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button
-              v-if="detail.quarkCode"
-              type="button"
-              class="h-9 px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#334155] text-xs font-bold cursor-pointer active:scale-95 transition"
-              @click="copyCodeOnly(detail.quarkCode)"
-            >
-              复码
-            </button>
-            <button
-              type="button"
-              class="h-9 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold cursor-pointer shadow-xs active:scale-95 transition"
-              @click="openPan('quark', detail.quarkUrl, detail.quarkCode)"
-            >
-              打开 ›
-            </button>
-          </div>
-        </div>
 
-        <div
-          v-if="!detail.baiduUrl && !detail.quarkUrl"
-          class="mp-card rounded-2xl p-6 text-center text-xs text-[#94A3B8]"
-        >
-          暂未配置网盘链接
+          <div
+            v-if="!detail.baiduUrl && !detail.quarkUrl"
+            class="py-6 text-center text-xs text-[#94A3B8]"
+          >
+            暂未配置网盘链接
+          </div>
         </div>
       </section>
 

@@ -5,6 +5,28 @@ const {
   resolveAssetUrl
 } = require('../../utils/api.js')
 
+const SUBJECT_ACCENTS = [
+  { soft: '#FAF1F3', border: '#F2DCE2', text: '#9F3A54' },
+  { soft: '#EFF5FF', border: '#D7E6FF', text: '#1E4ED8' },
+  { soft: '#F3F1FC', border: '#E2DCF7', text: '#5B4B9E' },
+  { soft: '#FAF5EB', border: '#EFE3CA', text: '#8E5B24' },
+  { soft: '#EEF7F4', border: '#D3EBE3', text: '#236B58' },
+  { soft: '#EEF6FA', border: '#D4E8F2', text: '#24637D' },
+  { soft: '#F3F5F8', border: '#E3E8EF', text: '#526071' }
+]
+
+function getAccent(seed, subjectName) {
+  const s = String(subjectName || '')
+  if (s.includes('政治')) return SUBJECT_ACCENTS[0]
+  if (s.includes('数学')) return SUBJECT_ACCENTS[1]
+  if (s.includes('英语')) return SUBJECT_ACCENTS[2]
+  if (s.includes('教育')) return SUBJECT_ACCENTS[3]
+  if (s.includes('专业')) return SUBJECT_ACCENTS[4]
+  if (s.includes('非考研')) return SUBJECT_ACCENTS[6]
+  if (s.includes('其他')) return SUBJECT_ACCENTS[5]
+  return SUBJECT_ACCENTS[Math.abs(Number(seed || 0)) % SUBJECT_ACCENTS.length]
+}
+
 const FEEDBACK_TYPES = [
   { label: '链接失效', value: 6 },
   { label: '求资料', value: 5 },
@@ -40,6 +62,9 @@ Page({
   data: {
     loading: true,
     detail: null,
+    subjectSoft: '#EFF5FF',
+    subjectBorder: '#D7E6FF',
+    subjectText: '#1E4ED8',
     richHtml: '',
     feedbackOpen: false,
     feedbackTypes: FEEDBACK_TYPES,
@@ -59,7 +84,15 @@ Page({
     try {
       const detail = await getMaterialDetail(id)
       const richHtml = normalizeRichHtml(detail.content || '')
-      this.setData({ detail, richHtml, loading: false })
+      const accent = getAccent(detail.subjectId, detail.subjectName)
+      this.setData({
+        detail,
+        richHtml,
+        subjectSoft: accent.soft,
+        subjectBorder: accent.border,
+        subjectText: accent.text,
+        loading: false
+      })
       wx.setNavigationBarTitle({ title: detail.title.slice(0, 14) })
       reportVisit({
         eventType: 'detail_view',

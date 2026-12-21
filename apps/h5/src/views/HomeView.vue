@@ -25,6 +25,7 @@ import {
   getHistory,
   type HistoryEntry,
 } from '../utils/storage';
+import { getSubjectAccent } from '../utils/subjectAccent';
 
 defineOptions({ name: 'HomeView' });
 
@@ -65,31 +66,6 @@ let resumeTimer: ReturnType<typeof setTimeout> | null = null;
 let isPinnedPaused = false;
 
 const officialAccountName = ref(import.meta.env.VITE_OFFICIAL_ACCOUNT_NAME || '猴子考研');
-
-// 精致低饱和色条与徽章（替代刺眼大面积蓝块）
-const SUBJECT_ACCENTS = [
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' },
-  { bar: '#0284C7', soft: '#E0F2FE', text: '#0369A1' },
-  { bar: '#4F46E5', soft: '#EEF2FF', text: '#4338CA' },
-  { bar: '#0D9488', soft: '#F0FDFA', text: '#0F766E' },
-  { bar: '#2563EB', soft: '#EFF6FF', text: '#1D4ED8' },
-];
-
-function getAccent(seed: number | null | undefined) {
-  const idx = Math.abs(Number(seed || 0)) % SUBJECT_ACCENTS.length;
-  return SUBJECT_ACCENTS[idx]!;
-}
-
-function getSubjectGlyph(subjectName?: string | null, title?: string): string {
-  const s = (subjectName || '').trim();
-  if (s.includes('数学')) return '数';
-  if (s.includes('英语')) return '英';
-  if (s.includes('政治')) return '政';
-  if (s.includes('教育')) return '教';
-  if (s.includes('专业')) return '专';
-  if (s) return s.slice(0, 1);
-  return (title || '资').replace(/^[【\[（(]+/, '').slice(0, 1) || '资';
-}
 
 const showPinnedCarousel = computed(
   () => !submittedKeyword.value && !activeCategoryId.value && pinnedList.value.length > 0,
@@ -440,39 +416,39 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="min-h-screen pb-14">
-    <!-- Full-Bleed Sticky Glass Header -->
-    <header class="sticky top-0 z-30 mp-glass border-b border-[#0B1324]/[0.07]">
-      <div class="max-w-[1040px] mx-auto px-4 sm:px-6 pt-3 pb-2.5">
+    <!-- Full-Bleed Sticky Clean Header -->
+    <header class="sticky top-0 z-30 mp-glass border-b border-[#E8EEF5]">
+      <div class="max-w-[1040px] mx-auto px-4 sm:px-6 pt-3 pb-0">
         <!-- Row 1: Brand + Search + Quick Actions -->
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center justify-between gap-3 pb-2">
           <button
             type="button"
             class="flex items-center gap-2.5 shrink-0 cursor-pointer group"
             @click="selectSubject(undefined); clearSearch()"
           >
-            <BrandLogo :size="32" class="shadow-xs rounded-xl" />
+            <BrandLogo :size="30" class="rounded-xl" />
             <div class="text-left">
-              <div class="text-[15px] font-extrabold tracking-tight text-[#0B1324] leading-none">
+              <div class="text-[15px] font-bold tracking-tight text-[#0F172A] leading-none">
                 猴哥星球
               </div>
-              <div class="hidden sm:block text-[11px] text-[#64748B] mt-0.5">
+              <div class="hidden sm:block text-[11px] text-[#94A3B8] mt-0.5">
                 考研免费资料库
               </div>
             </div>
           </button>
 
           <form
-            class="flex-1 max-w-[460px] bg-[#F1F5FA] hover:bg-[#EBF1F9] focus-within:bg-white focus-within:border-[#2563EB]/40 focus-within:shadow-xs border border-transparent rounded-full px-3.5 h-9 sm:h-10 flex items-center gap-2 transition"
+            class="flex-1 max-w-[460px] bg-[#F3F6FA] hover:bg-[#ECF1F8] focus-within:bg-white focus-within:border-[#2563EB]/35 border border-transparent rounded-full px-3.5 h-9 flex items-center gap-2 transition"
             @submit.prevent="onSearchSubmit"
           >
-            <svg class="w-4 h-4 text-[#64748B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <svg class="w-4 h-4 text-[#94A3B8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <input
               v-model="keyword"
               type="search"
-              placeholder="搜索考研资料、名师或真题..."
-              class="w-full bg-transparent text-xs sm:text-[13px] font-medium text-[#0B1324] placeholder:text-[#94A3B8] outline-none"
+              placeholder="搜索考研资料、名师或科目"
+              class="w-full bg-transparent text-xs sm:text-[13px] text-[#0F172A] placeholder:text-[#94A3B8] outline-none"
             />
             <button
               v-if="keyword"
@@ -487,20 +463,20 @@ onBeforeUnmount(() => {
           <div class="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
-              class="h-9 px-2.5 sm:px-3 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#2563EB] inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer active:scale-95 transition"
+              class="h-8.5 px-3 rounded-full bg-[#EFF6FF] hover:bg-[#E0ECFF] text-[#2563EB] inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer transition"
               title="客服与反馈"
               aria-label="客服与反馈"
               @click="supportOpen = true"
             >
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 18v-6a9 9 0 0 1 18 0v6" /><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
               </svg>
-              <span class="hidden sm:inline">客服</span>
+              <span>客服</span>
             </button>
 
             <button
               type="button"
-              class="w-9 h-9 rounded-full bg-[#F1F5FA] hover:bg-[#E5ECF6] text-[#334155] flex items-center justify-center cursor-pointer active:scale-95 transition"
+              class="w-8.5 h-8.5 rounded-full bg-[#F3F6FA] hover:bg-[#E6ECF5] text-[#475569] flex items-center justify-center cursor-pointer transition"
               title="浏览历史与分享"
               aria-label="浏览历史与分享"
               @click="openTools"
@@ -512,83 +488,90 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Row 2: Prominent Subject Pill Navigation -->
-        <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3 pt-2.5 border-t border-[#0B1324]/[0.055]">
+        <!-- Row 2: Crisp Native Underline Subject Tabs -->
+        <nav class="flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
           <button
             type="button"
-            class="px-3.5 py-1.5 rounded-full text-[13px] sm:text-[13.5px] font-bold whitespace-nowrap transition cursor-pointer shrink-0"
+            class="relative py-2.5 text-[13.5px] sm:text-[14px] whitespace-nowrap transition cursor-pointer shrink-0"
             :class="
               activeSubjectId === undefined
-                ? 'bg-[#2563EB] text-white shadow-[0_4px_12px_rgba(37,99,235,0.28)]'
-                : 'bg-[#F1F5FA] text-[#334155] hover:bg-[#E2ECFA] hover:text-[#1D4ED8]'
+                ? 'font-bold text-[#2563EB]'
+                : 'font-medium text-[#64748B] hover:text-[#0F172A]'
             "
             @click="selectSubject(undefined)"
           >
-            全部
+            <span>全部</span>
+            <span
+              v-if="activeSubjectId === undefined"
+              class="absolute left-1/2 -translate-x-1/2 bottom-0 w-5 h-[2.5px] rounded-full bg-[#2563EB]"
+            />
           </button>
           <button
             v-for="sub in subjects"
             :key="sub.id"
             type="button"
-            class="px-3.5 py-1.5 rounded-full text-[13px] sm:text-[13.5px] font-bold whitespace-nowrap transition cursor-pointer shrink-0"
+            class="relative py-2.5 text-[13.5px] sm:text-[14px] whitespace-nowrap transition cursor-pointer shrink-0"
             :class="
               activeSubjectId === sub.id
-                ? 'bg-[#2563EB] text-white shadow-[0_4px_12px_rgba(37,99,235,0.28)]'
-                : 'bg-[#F1F5FA] text-[#334155] hover:bg-[#E2ECFA] hover:text-[#1D4ED8]'
+                ? 'font-bold text-[#2563EB]'
+                : 'font-medium text-[#64748B] hover:text-[#0F172A]'
             "
             @click="selectSubject(sub.id)"
           >
-            {{ sub.name }}
+            <span>{{ sub.name }}</span>
+            <span
+              v-if="activeSubjectId === sub.id"
+              class="absolute left-1/2 -translate-x-1/2 bottom-0 w-5 h-[2.5px] rounded-full bg-[#2563EB]"
+            />
           </button>
         </nav>
       </div>
     </header>
 
+    <!-- 轻通栏淡蓝公告条（去厚卡片边框与呼吸圆点） -->
+    <div
+      v-if="notices.length > 0"
+      class="bg-gradient-to-r from-[#EEF4FF] to-[#F5F8FF] border-b border-[#E2ECFF]"
+      @mouseenter="isNoticePaused = true"
+      @mouseleave="isNoticePaused = false"
+    >
+      <div class="max-w-[1040px] mx-auto px-4 sm:px-6 py-2 flex items-center gap-2 text-xs">
+        <span class="px-1.5 py-0.5 rounded bg-[#2563EB] text-white text-[10px] font-semibold shrink-0">公告</span>
+        <div class="flex-1 min-w-0 relative h-5 overflow-hidden flex items-center">
+          <Transition name="notice-flip">
+            <div
+              :key="notices[activeNoticeIndex]?.id ?? activeNoticeIndex"
+              class="absolute inset-0 flex items-center"
+            >
+              <span class="font-medium text-[#1E293B] truncate">
+                {{ notices[activeNoticeIndex]?.content }}
+              </span>
+            </div>
+          </Transition>
+        </div>
+        <span
+          v-if="notices.length > 1"
+          class="text-[11px] text-[#64748B] mp-tabular-nums shrink-0"
+        >
+          {{ activeNoticeIndex + 1 }}/{{ notices.length }}
+        </span>
+      </div>
+    </div>
+
     <!-- Main Container -->
     <main class="max-w-[1040px] mx-auto px-4 sm:px-6">
-      <!-- 后台可配置多条首页公告（2 条及以上自动垂直平滑轮播，悬停暂停，无右侧按钮） -->
-      <div
-        v-if="notices.length > 0"
-        class="pt-3.5"
-        @mouseenter="isNoticePaused = true"
-        @mouseleave="isNoticePaused = false"
-      >
-        <div class="w-full px-3.5 py-2.5 rounded-xl bg-white/90 border border-[#0B1324]/[0.06] flex items-center gap-2 text-xs shadow-2xs">
-          <span class="mp-pulse-dot shrink-0" />
-          <span class="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] text-[11px] font-extrabold shrink-0">公告</span>
-          <div class="flex-1 min-w-0 relative h-5 overflow-hidden flex items-center">
-            <Transition name="notice-flip">
-              <div
-                :key="notices[activeNoticeIndex]?.id ?? activeNoticeIndex"
-                class="absolute inset-0 flex items-center"
-              >
-                <span class="font-semibold text-[#334155] truncate">
-                  {{ notices[activeNoticeIndex]?.content }}
-                </span>
-              </div>
-            </Transition>
-          </div>
-          <span
-            v-if="notices.length > 1"
-            class="text-[11px] text-[#94A3B8] mp-tabular-nums shrink-0"
-          >
-            {{ activeNoticeIndex + 1 }}/{{ notices.length }}
-          </span>
-        </div>
-      </div>
-
       <!-- Secondary Category Pills -->
       <div
         v-if="categories.length > 0"
-        class="pt-3 flex items-center gap-2 overflow-x-auto no-scrollbar"
+        class="pt-3.5 flex items-center gap-2 overflow-x-auto no-scrollbar"
       >
         <button
           type="button"
-          class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer border"
+          class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer"
           :class="
             activeCategoryId === undefined
-              ? 'bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/30'
-              : 'bg-white border-[#0B1324]/[0.08] text-[#64748B] hover:text-[#0B1324]'
+              ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#D7E6FF]'
+              : 'bg-white border border-[#E5EBF2] text-[#64748B] hover:text-[#0F172A]'
           "
           @click="selectCategory(undefined)"
         >
@@ -598,11 +581,11 @@ onBeforeUnmount(() => {
           v-for="cat in categories"
           :key="cat.id"
           type="button"
-          class="px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap transition cursor-pointer border"
+          class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer"
           :class="
             activeCategoryId === cat.id
-              ? 'bg-[#EFF6FF] text-[#2563EB] border-[#2563EB]/30'
-              : 'bg-white border-[#0B1324]/[0.08] text-[#64748B] hover:text-[#0B1324]'
+              ? 'bg-[#EFF6FF] text-[#2563EB] border border-[#D7E6FF]'
+              : 'bg-white border border-[#E5EBF2] text-[#64748B] hover:text-[#0F172A]'
           "
           @click="selectCategory(cat.id)"
         >
@@ -610,14 +593,13 @@ onBeforeUnmount(() => {
         </button>
       </div>
 
-      <!-- Top Pinned Horizontal Carousel (轻磨砂高质感卡片 + 桌面翻页按钮，彻底告别廉价大蓝块) -->
+      <!-- Top Pinned Horizontal Carousel (去蓝竖条、气泡和顶边彩线，改克制冰蓝柔光卡) -->
       <section v-if="showPinnedCarousel" class="pt-5">
         <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <span class="w-1 h-4 rounded-full bg-[#2563EB]" />
-            <h2 class="text-sm font-extrabold text-[#0B1324] tracking-tight">置顶精选</h2>
-            <span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] text-xs font-bold mp-tabular-nums">
-              {{ pinnedList.length }}
+          <div class="flex items-baseline gap-2">
+            <h2 class="text-[15px] font-bold text-[#0F172A] tracking-tight">置顶精选</h2>
+            <span v-if="pinnedList.length > 1" class="text-xs text-[#94A3B8] mp-tabular-nums">
+              {{ activePinnedIndex + 1 }} / {{ pinnedList.length }}
             </span>
           </div>
 
@@ -625,7 +607,7 @@ onBeforeUnmount(() => {
           <div v-if="pinnedList.length > 1" class="hidden sm:flex items-center gap-1.5">
             <button
               type="button"
-              class="w-7 h-7 rounded-full bg-white border border-[#0B1324]/[0.09] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
+              class="w-7 h-7 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
               aria-label="向左滑动"
               @click="scrollPinned(-1)"
             >
@@ -633,19 +615,18 @@ onBeforeUnmount(() => {
             </button>
             <button
               type="button"
-              class="w-7 h-7 rounded-full bg-white border border-[#0B1324]/[0.09] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
+              class="w-7 h-7 rounded-full bg-white border border-[#E2E8F0] text-[#475569] hover:border-[#2563EB]/40 hover:text-[#2563EB] flex items-center justify-center text-sm cursor-pointer transition"
               aria-label="向右滑动"
               @click="scrollPinned(1)"
             >
               ›
             </button>
           </div>
-          <span v-if="pinnedList.length > 1" class="sm:hidden text-xs text-[#94A3B8]">左右滑动</span>
         </div>
 
         <div
           ref="pinnedScrollRef"
-          class="flex gap-3 overflow-x-auto no-scrollbar pb-1.5 snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-0 -mx-4 px-4 sm:mx-0 sm:px-0"
+          class="flex gap-3 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory scroll-pl-4 sm:scroll-pl-0 -mx-4 px-4 sm:mx-0 sm:px-0"
           @scroll.passive="updateActivePinnedIndex"
           @mouseenter="pausePinnedAutoScroll"
           @mouseleave="pausePinnedTemporarily(1800)"
@@ -655,60 +636,51 @@ onBeforeUnmount(() => {
           <article
             v-for="item in pinnedList"
             :key="item.id"
-            class="mp-pinned-card w-[252px] sm:w-[272px] shrink-0 snap-start rounded-2xl p-4 cursor-pointer flex flex-col justify-between relative overflow-hidden group"
+            class="mp-pinned-card w-[256px] sm:w-[276px] shrink-0 snap-start rounded-2xl p-4 cursor-pointer flex flex-col justify-between group"
             @click="goDetail(item.id)"
           >
-            <!-- Subtle top hairline accent -->
-            <span
-              class="absolute left-0 right-0 top-0 h-[3px]"
-              :style="{ background: getAccent(item.subjectId).bar }"
-            />
-
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
                 <span
-                  class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold"
+                  class="inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-semibold"
                   :style="{
-                    background: getAccent(item.subjectId).soft,
-                    color: getAccent(item.subjectId).text,
+                    background: getSubjectAccent(item.subjectId, item.subjectName).soft,
+                    borderColor: getSubjectAccent(item.subjectId, item.subjectName).border,
+                    color: getSubjectAccent(item.subjectId, item.subjectName).text,
                   }"
                 >
-                  <span>置顶</span>
-                  <span v-if="item.subjectName" class="opacity-45">·</span>
-                  <span v-if="item.subjectName">{{ item.subjectName }}</span>
+                  {{ item.subjectName || '精选推荐' }}
                 </span>
 
                 <div class="flex items-center gap-1 shrink-0">
                   <span
                     v-if="item.hasBaidu"
-                    class="px-1.5 h-5 rounded-md border border-[#0B1324]/[0.09] bg-white/90 text-[#64748B] group-hover:border-[#2563EB]/30 group-hover:text-[#2563EB] inline-flex items-center gap-1 text-[11px] font-semibold transition-colors"
+                    class="w-5 h-5 rounded-md border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[11px] font-semibold"
                     title="支持百度网盘"
                   >
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75" />
-                    <span>度</span>
+                    度
                   </span>
                   <span
                     v-if="item.hasQuark"
-                    class="px-1.5 h-5 rounded-md border border-[#0B1324]/[0.09] bg-white/90 text-[#64748B] group-hover:border-[#4F46E5]/30 group-hover:text-[#4F46E5] inline-flex items-center gap-1 text-[11px] font-semibold transition-colors"
+                    class="w-5 h-5 rounded-md border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[11px] font-semibold"
                     title="支持夸克网盘"
                   >
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75" />
-                    <span>夸</span>
+                    夸
                   </span>
                 </div>
               </div>
 
-              <h3 class="text-[14px] font-extrabold text-[#0B1324] group-hover:text-[#2563EB] leading-snug line-clamp-2 transition-colors">
+              <h3 class="text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#2563EB] leading-snug line-clamp-2 transition-colors">
                 {{ item.title }}
               </h3>
             </div>
 
-            <div class="flex items-center justify-between mt-3.5 pt-2.5 border-t border-[#2563EB]/[0.08] text-xs">
+            <div class="flex items-center justify-between mt-3.5 text-xs">
               <span class="text-[#64748B] truncate">
                 {{ item.categoryName || '持续更新中' }}
               </span>
-              <span class="font-bold text-[#2563EB] shrink-0 group-hover:translate-x-0.5 transition-transform">
-                领取 ›
+              <span class="font-semibold text-[#2563EB] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                去领取 ›
               </span>
             </div>
           </article>
@@ -717,7 +689,7 @@ onBeforeUnmount(() => {
         <!-- Pinned Pagination Indicator Dots -->
         <div
           v-if="pinnedList.length > 1"
-          class="flex items-center justify-center gap-1.5 pt-2"
+          class="flex items-center justify-center gap-1.5 pt-2.5"
         >
           <button
             v-for="(item, idx) in pinnedList"
@@ -726,7 +698,7 @@ onBeforeUnmount(() => {
             class="h-1.5 rounded-full transition-all duration-300 cursor-pointer"
             :class="
               activePinnedIndex === idx
-                ? 'w-5 bg-[#2563EB]'
+                ? 'w-4 bg-[#2563EB]'
                 : 'w-1.5 bg-[#CBD5E1] hover:bg-[#94A3B8]'
             "
             :aria-label="`切换到第 ${idx + 1} 条置顶资料`"
@@ -735,19 +707,19 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <!-- Main Resource Feed (手机 1 列 / 电脑 2 列精致网格，彻底消除右边空洞！) -->
+      <!-- Main Resource Feed (手机纯白通栏细分割线 / 桌面优雅双列平面卡，去重复首字方块) -->
       <section class="pt-6">
-        <div class="flex items-center justify-between mb-3">
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm font-extrabold text-[#0B1324] tracking-tight">
-              {{ submittedKeyword ? `“${submittedKeyword}”的搜索结果` : '全部资源' }}
+        <div class="flex items-baseline justify-between mb-3">
+          <div class="flex items-baseline gap-2">
+            <h2 class="text-[15px] font-bold text-[#0F172A] tracking-tight">
+              {{ submittedKeyword ? `“${submittedKeyword}”的搜索结果` : '全部资料' }}
             </h2>
             <span class="text-xs text-[#94A3B8] mp-tabular-nums">共 {{ total }} 份</span>
           </div>
           <button
             v-if="submittedKeyword || activeSubjectId || activeCategoryId"
             type="button"
-            class="text-xs font-bold text-[#2563EB] cursor-pointer hover:underline"
+            class="text-xs font-semibold text-[#2563EB] cursor-pointer hover:underline"
             @click="selectSubject(undefined); clearSearch()"
           >
             重置筛选
@@ -759,13 +731,10 @@ onBeforeUnmount(() => {
           <div
             v-for="n in 6"
             :key="n"
-            class="mp-card rounded-2xl p-4 animate-pulse flex items-center gap-3.5"
+            class="mp-card rounded-2xl p-4 animate-pulse space-y-2.5"
           >
-            <div class="w-11 h-11 rounded-xl bg-[#EBF1FA] shrink-0" />
-            <div class="flex-1 space-y-2">
-              <div class="h-4 bg-[#EBF1FA] rounded-md w-4/5" />
-              <div class="h-3 bg-[#EBF1FA] rounded-md w-2/5" />
-            </div>
+            <div class="h-4 bg-[#EBF1FA] rounded-md w-4/5" />
+            <div class="h-3 bg-[#EBF1FA] rounded-md w-2/5" />
           </div>
         </div>
 
@@ -774,7 +743,7 @@ onBeforeUnmount(() => {
           v-else-if="list.length === 0 && !showPinnedCarousel"
           class="mp-card rounded-2xl py-16 px-6 text-center"
         >
-          <div class="text-sm font-bold text-[#0B1324]">暂无相关资料</div>
+          <div class="text-sm font-bold text-[#0F172A]">暂无相关资料</div>
           <p class="text-xs text-[#64748B] mt-1">换个关键词或切换其他科目试试看</p>
           <button
             v-if="submittedKeyword || activeSubjectId"
@@ -786,41 +755,30 @@ onBeforeUnmount(() => {
           </button>
         </div>
 
-        <!-- Responsive 1-col Mobile / 2-col Desktop Feed -->
+        <!-- Responsive Feed: Mobile unified clean list / Desktop 2-col crisp grid -->
         <template v-else>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-white rounded-2xl border border-[#E8EEF5] divide-y divide-[#EEF2F6] md:bg-transparent md:border-0 md:rounded-none md:divide-y-0 md:grid md:grid-cols-2 md:gap-3 overflow-hidden md:overflow-visible">
             <article
               v-for="item in list"
               :key="item.id"
-              class="mp-card mp-card-hover rounded-2xl p-3.5 sm:p-4 cursor-pointer flex items-center gap-3.5 group"
+              class="px-4 py-3.5 md:mp-card md:mp-card-hover md:rounded-2xl md:p-4 cursor-pointer flex items-center gap-3 hover:bg-[#F8FAFD] md:hover:bg-white transition-colors group"
               @click="goDetail(item.id)"
             >
-              <!-- Cover Thumbnail or Crisp Monogram Tile -->
+              <!-- 仅真实上传封面图时显示缩略图，彻底告别千篇一律的首字大方块 -->
               <img
                 v-if="item.coverImage"
                 :src="resolveAssetUrl(item.coverImage)"
                 alt=""
                 loading="lazy"
-                class="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#0B1324]/[0.06]"
+                class="w-11 h-11 rounded-xl object-cover shrink-0 border border-[#E8EEF5]"
               />
-              <div
-                v-else
-                class="w-12 h-12 rounded-xl shrink-0 flex items-center justify-center text-[15px] font-extrabold border"
-                :style="{
-                  background: getAccent(item.subjectId).soft,
-                  color: getAccent(item.subjectId).text,
-                  borderColor: 'rgba(37, 99, 235, 0.1)',
-                }"
-              >
-                {{ getSubjectGlyph(item.subjectName, item.title) }}
-              </div>
 
-              <!-- Title + Meta -->
+              <!-- Title + Morandi Tags -->
               <div class="flex-1 min-w-0">
-                <h3 class="text-[14px] font-bold text-[#0B1324] group-hover:text-[#2563EB] leading-snug line-clamp-2 transition-colors">
+                <h3 class="text-[14.5px] font-semibold text-[#0F172A] group-hover:text-[#2563EB] leading-snug line-clamp-2 transition-colors">
                   <span
                     v-if="item.isTop === 1"
-                    class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] text-[11px] font-extrabold align-middle"
+                    class="inline-block mr-1.5 px-1.5 py-0.5 rounded bg-[#EFF5FF] text-[#2563EB] text-[11px] font-semibold align-middle"
                   >
                     置顶
                   </span>
@@ -830,17 +788,18 @@ onBeforeUnmount(() => {
                 <div class="flex flex-nowrap items-center gap-1.5 mt-2 overflow-hidden">
                   <span
                     v-if="item.subjectName"
-                    class="px-2 py-0.5 rounded-md text-[11px] font-bold shrink-0 whitespace-nowrap"
+                    class="px-2 py-0.5 rounded-md border text-[11px] font-semibold shrink-0 whitespace-nowrap"
                     :style="{
-                      background: getAccent(item.subjectId).soft,
-                      color: getAccent(item.subjectId).text,
+                      background: getSubjectAccent(item.subjectId, item.subjectName).soft,
+                      borderColor: getSubjectAccent(item.subjectId, item.subjectName).border,
+                      color: getSubjectAccent(item.subjectId, item.subjectName).text,
                     }"
                   >
                     {{ item.subjectName }}
                   </span>
                   <span
                     v-if="item.categoryName"
-                    class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-[#F1F5F9] text-[#334155] min-w-0 truncate"
+                    class="px-2 py-0.5 rounded-md border border-[#E5EBF2] bg-[#F8FAFC] text-[#526071] text-[11px] font-medium min-w-0 truncate"
                   >
                     {{ item.categoryName }}
                   </span>
@@ -853,25 +812,23 @@ onBeforeUnmount(() => {
                 </div>
               </div>
 
-              <!-- Right Subtle Pan Chips (降权为克制轻描边，不抢科目/分类标签风头) -->
-              <div class="flex items-center gap-1 shrink-0 self-center">
+              <!-- Right Morandi Pan Badges -->
+              <div class="flex items-center gap-1.5 shrink-0 self-center">
                 <span
                   v-if="item.hasBaidu"
-                  class="px-1.5 h-5 rounded-md border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] group-hover:border-[#2563EB]/30 group-hover:text-[#2563EB] inline-flex items-center gap-1 text-[11px] font-semibold transition-colors"
+                  class="w-5 h-5 rounded-md border border-[#D7E6FF] bg-[#EFF5FF] text-[#2563EB] inline-flex items-center justify-center text-[11px] font-semibold"
                   title="支持百度网盘"
                 >
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#2563EB]/75" />
-                  <span>度</span>
+                  度
                 </span>
                 <span
                   v-if="item.hasQuark"
-                  class="px-1.5 h-5 rounded-md border border-[#0B1324]/[0.09] bg-[#FAFBFD] text-[#64748B] group-hover:border-[#4F46E5]/30 group-hover:text-[#4F46E5] inline-flex items-center gap-1 text-[11px] font-semibold transition-colors"
+                  class="w-5 h-5 rounded-md border border-[#E2DCF7] bg-[#F3F1FC] text-[#5B4B9E] inline-flex items-center justify-center text-[11px] font-semibold"
                   title="支持夸克网盘"
                 >
-                  <span class="w-1.5 h-1.5 rounded-full bg-[#4F46E5]/75" />
-                  <span>夸</span>
+                  夸
                 </span>
-                <span class="hidden sm:inline-block text-[#CBD5E1] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition ml-0.5 text-base leading-none">
+                <span class="text-[#CBD5E1] group-hover:text-[#2563EB] group-hover:translate-x-0.5 transition text-base leading-none">
                   ›
                 </span>
               </div>

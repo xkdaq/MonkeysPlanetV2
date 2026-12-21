@@ -1,84 +1,97 @@
 <view class="detail-page">
-  <view wx:if="{{loading}}" class="state-box">正在加载资料...</view>
+  <view wx:if="{{loading}}" class="state-box">加载中...</view>
   <view wx:elif="{{!detail}}" class="state-box">资料不存在或已下架</view>
 
   <block wx:else>
-    <view class="tags-row">
-      <text wx:if="{{detail.isTop === 1}}" class="tag-top">置顶精选</text>
-      <text wx:if="{{detail.subjectName}}" class="tag-sub">{{detail.subjectName}}</text>
-      <text wx:if="{{detail.categoryName}}" class="tag-cat">{{detail.categoryName}}</text>
+    <!-- 顶部标题与元信息（纯白通栏阅读感） -->
+    <view class="article-head">
+      <view class="title">{{detail.title}}</view>
+      <view class="meta-line">
+        <text wx:if="{{detail.isTop === 1}}" class="meta-top">置顶</text>
+        <text
+          wx:if="{{detail.subjectName}}"
+          class="meta-sub"
+          style="background: {{subjectSoft}}; border-color: {{subjectBorder}}; color: {{subjectText}};"
+        >{{detail.subjectName}}</text>
+        <text wx:if="{{detail.categoryName}}" class="meta-cat">{{detail.categoryName}}</text>
+      </view>
     </view>
 
-    <view class="title">{{detail.title}}</view>
-
-    <view wx:if="{{richHtml}}" class="content-card">
-      <view class="card-label">
-        <view class="label-bar" />
-        <text>资料介绍</text>
-      </view>
+    <!-- 资料介绍 -->
+    <view wx:if="{{richHtml}}" class="section-box">
+      <view class="section-label">资料介绍</view>
       <rich-text class="content-text" nodes="{{richHtml}}" />
     </view>
 
-    <view class="pan-section">
-      <view class="pan-head">
-        <text class="pan-title">获取网盘资源</text>
-        <text class="pan-sub">点击复制后打开网盘 App 自动识别</text>
+    <!-- 网盘获取（原生列表风格，去重色大图标方块） -->
+    <view class="section-box pan-box">
+      <view class="pan-header">
+        <text class="section-label">网盘链接</text>
+        <text class="pan-hint">复制后打开网盘 App 自动识别</text>
       </view>
 
-      <view wx:if="{{detail.baiduUrl}}" class="pan-card">
-        <view class="pan-icon baidu">度</view>
+      <view wx:if="{{detail.baiduUrl}}" class="pan-row">
+        <view class="pan-badge baidu">度</view>
         <view class="pan-info">
           <text class="pan-name">百度网盘</text>
           <text class="pan-code">{{detail.baiduCode ? '提取码 ' + detail.baiduCode : '无需提取码'}}</text>
         </view>
         <view class="pan-actions">
-          <button
+          <view
             wx:if="{{detail.baiduCode}}"
-            class="btn-code"
+            class="btn-sub"
+            hover-class="btn-tap"
             data-code="{{detail.baiduCode}}"
             bindtap="onCopyCode"
-          >复码</button>
-          <button
-            class="btn-open baidu"
+          >复码</view>
+          <view
+            class="btn-main baidu"
+            hover-class="btn-tap"
             data-pan="baidu"
             data-url="{{detail.baiduUrl}}"
             data-code="{{detail.baiduCode}}"
             bindtap="onCopyPan"
-          >复制链接</button>
+          >复制链接</view>
         </view>
       </view>
 
-      <view wx:if="{{detail.quarkUrl}}" class="pan-card">
-        <view class="pan-icon quark">夸</view>
+      <view wx:if="{{detail.quarkUrl}}" class="pan-row">
+        <view class="pan-badge quark">夸</view>
         <view class="pan-info">
           <text class="pan-name">夸克网盘</text>
           <text class="pan-code">{{detail.quarkCode ? '提取码 ' + detail.quarkCode : '无需提取码'}}</text>
         </view>
         <view class="pan-actions">
-          <button
+          <view
             wx:if="{{detail.quarkCode}}"
-            class="btn-code"
+            class="btn-sub"
+            hover-class="btn-tap"
             data-code="{{detail.quarkCode}}"
             bindtap="onCopyCode"
-          >复码</button>
-          <button
-            class="btn-open quark"
+          >复码</view>
+          <view
+            class="btn-main quark"
+            hover-class="btn-tap"
             data-pan="quark"
             data-url="{{detail.quarkUrl}}"
             data-code="{{detail.quarkCode}}"
             bindtap="onCopyPan"
-          >复制链接</button>
+          >复制链接</view>
         </view>
+      </view>
+
+      <view wx:if="{{!detail.baiduUrl && !detail.quarkUrl}}" class="pan-empty">
+        暂未配置网盘链接
       </view>
     </view>
 
     <view wx:if="{{detail.linkRemark}}" class="remark-box">
-      <text class="remark-strong">温馨提示：</text>
+      <text class="remark-label">提示：</text>
       <text>{{detail.linkRemark}}</text>
     </view>
 
     <view class="detail-footer">
-      <view class="footer-btn" bindtap="onOpenFeedback">链接失效 / 求资料？点此反馈 ›</view>
+      <text class="footer-link" bindtap="onOpenFeedback">链接失效或想求资料？点此反馈 ›</text>
     </view>
   </block>
 
@@ -86,8 +99,8 @@
   <view wx:if="{{feedbackOpen}}" class="modal-mask" bindtap="onCloseFeedback">
     <view class="modal-sheet" catchtap="noop">
       <view class="modal-head">
-        <text class="modal-title">意见反馈 / 补链求资料</text>
-        <text class="modal-close" bindtap="onCloseFeedback">×</text>
+        <text class="modal-title">问题反馈</text>
+        <text class="modal-close" bindtap="onCloseFeedback">关闭</text>
       </view>
       <view class="fb-types">
         <view
@@ -102,14 +115,14 @@
         class="fb-textarea"
         value="{{feedbackContent}}"
         maxlength="1000"
-        placeholder="请描述链接异常或想补充的资料..."
+        placeholder="请描述链接异常或想补充的资料"
         bindinput="onFeedbackContentInput"
       />
       <input
         class="fb-input"
         value="{{feedbackContact}}"
         maxlength="100"
-        placeholder="联系方式：微信 / QQ / 邮箱（选填）"
+        placeholder="联系方式（选填）"
         bindinput="onFeedbackContactInput"
       />
       <button
@@ -117,7 +130,7 @@
         loading="{{submittingFeedback}}"
         disabled="{{submittingFeedback}}"
         bindtap="onSubmitFeedback"
-      >提交反馈</button>
+      >提交</button>
     </view>
   </view>
 </view>
