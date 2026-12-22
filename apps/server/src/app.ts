@@ -20,6 +20,7 @@ import { adminUploadRoutes } from './routes/admin/upload.js';
 import { registerDemoRoutes } from './routes/demo.js';
 import { publicMaterialRoutes } from './routes/public/materials.js';
 import { publicVisitRoutes } from './routes/public/visits.js';
+import { publicWeatherRoutes } from './routes/public/weather.js';
 import { fail, ok } from './utils/response.js';
 
 export async function buildApp() {
@@ -99,6 +100,9 @@ export async function buildApp() {
       time: new Date().toISOString(),
     });
   });
+
+  // 兼容已上线 iOS 天气 App 代理接口（无论是否 DEMO_MODE 均可用）
+  await app.register(publicWeatherRoutes, { prefix: '/api/weather' });
 
   if (env.DEMO_MODE) {
     app.log.warn('⚠️  当前以 DEMO_MODE=true 演示模式运行（内存演示数据，未直连 MySQL）');

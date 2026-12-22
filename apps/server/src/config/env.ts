@@ -34,6 +34,10 @@ const envSchema = z.object({
   MAX_UPLOAD_SIZE_MB: z.coerce.number().positive().default(5),
 
   CORS_ORIGIN: z.string().default('*'),
+
+  // 和风天气代理配置（兼容已上线 iOS 天气 App，密钥仅放本地/生产 .env）
+  QWEATHER_BASE_URL: z.string().default(''),
+  QWEATHER_API_KEY: z.string().default(''),
 });
 
 const parsed = envSchema.safeParse(process.env);
